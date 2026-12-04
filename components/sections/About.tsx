@@ -64,7 +64,7 @@ function FlowLine({
         style={{ scaleY: smoothed }}
       />
       <motion.div
-        className="absolute left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-[var(--accent)] shadow-[0_0_10px_color-mix(in_srgb,var(--accent)_55%,transparent)]"
+        className="absolute left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-[var(--text)]"
         style={{ top: dotTop, opacity: dotOpacity }}
       />
     </div>
@@ -139,7 +139,6 @@ export function About({ profile = defaultProfile }: { profile?: Profile }) {
     target: panelRef,
     offset: ["start 85%", "end 45%"],
   });
-  const glowY = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
 
   return (
     <section id="about" className="section-rule relative">
@@ -165,41 +164,13 @@ export function About({ profile = defaultProfile }: { profile?: Profile }) {
 
         {/* Architecture panel */}
         <Reveal variants={fadeUp} delay={0.1} className="lg:pt-2">
-          <SpotlightCard ref={panelRef} animateIn={false} lift={false} className="relative">
-            <motion.div
-              aria-hidden
-              className="pointer-events-none absolute inset-x-0 h-40 -translate-y-1/2 opacity-60"
-              style={{
-                top: glowY,
-                background:
-                  "radial-gradient(60% 50% at 50% 50%, var(--glow), transparent 70%)",
-              }}
-            />
+          <SpotlightCard ref={panelRef} animateIn={false} className="relative">
 
             <div className="relative flex items-center justify-between border-b border-[var(--hairline)] px-5 py-4">
-              <span className="mono-label inline-flex items-center">
-                system_architecture
-                <motion.span
-                  aria-hidden
-                  animate={{ opacity: [1, 1, 0, 0] }}
-                  transition={{
-                    duration: 1.1,
-                    repeat: Infinity,
-                    ease: "linear",
-                    times: [0, 0.49, 0.5, 1],
-                  }}
-                >
-                  _
-                </motion.span>
-              </span>
+              <span className="mono-label">System architecture</span>
               <span className="mono-label inline-flex items-center gap-2">
-                <motion.span
-                  aria-hidden
-                  className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]"
-                  animate={{ opacity: [1, 0.25, 1], scale: [1, 0.85, 1] }}
-                  transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
-                />
-                production
+                <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-[var(--positive)]" />
+                In production
               </span>
             </div>
 

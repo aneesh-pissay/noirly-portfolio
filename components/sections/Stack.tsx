@@ -27,7 +27,7 @@ export function Stack({
         <SectionHeading
           index="02"
           eyebrow="Expertise"
-          title="Technical Stack"
+          title="Technical stack"
           subtitle={profile.stackSubtitle}
           className="max-w-2xl"
         />

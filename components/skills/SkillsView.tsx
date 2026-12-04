@@ -25,7 +25,7 @@ export function SkillsView({ skills }: { skills: Skill[] }) {
   return (
     <section id="skills" className="spacing-section bg-secondary">
       <div className="container mx-auto spacing-container max-w-6xl">
-        <h2 className="text-3xl font-bold text-center mb-12 text-foreground">
+        <h2 className="page-title mb-12">
           Technical Skills
         </h2>
         <Tabs defaultValue={categories[0]} className="w-full">

@@ -55,7 +55,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
 
       {/* Project Details */}
       <div className="spacing-generous">
-        <h3 className="text-xl font-bold text-foreground mb-2">{title}</h3>
+        <h3 className="section-title mb-2 text-[var(--text)]">{title}</h3>
 
         {/* Description (clamped, tooltip on hover) */}
         <p

@@ -211,11 +211,11 @@ export function Header({ title, navLinks, profile }: HeaderProps) {
             }}
           >
             {/* Logo-only on small screens — brand name is visually hidden until sm. */}
-            <span className="inline-flex size-[4.25rem] shrink-0 sm:hidden" aria-hidden>
+            <span className="inline-flex size-10 shrink-0 sm:hidden" aria-hidden>
               <Logo variant="nav" className="size-full" />
             </span>
-            <span className="hidden items-center gap-3 font-display text-xl font-bold leading-none tracking-[-0.04em] uppercase sm:flex md:text-2xl lg:text-3xl">
-              <span className="inline-flex size-14 shrink-0 md:size-16" aria-hidden>
+            <span className="hidden items-center gap-2 font-display text-xl font-medium leading-none sm:flex">
+              <span className="inline-flex size-10 shrink-0" aria-hidden>
                 <Logo variant="nav" className="size-full" />
               </span>
               <span className="truncate" aria-hidden>
@@ -226,7 +226,7 @@ export function Header({ title, navLinks, profile }: HeaderProps) {
 
           {/* Desktop nav — one shared-layout pill slides to the active section. */}
           <nav className="hidden lg:block">
-            <ul className="flex items-center gap-1 rounded-full border border-[var(--hairline)] bg-[color-mix(in_srgb,var(--text)_4%,transparent)] p-1">
+            <ul className="flex items-center gap-1">
               {navLinks.map((link) => {
                 const active = isActive(link.href);
                 return (
@@ -235,13 +235,13 @@ export function Header({ title, navLinks, profile }: HeaderProps) {
                       href={link.href}
                       onClick={() => selectSection(link.href)}
                       aria-current={active ? "page" : undefined}
-                      className="relative block rounded-full px-3.5 py-2 font-mono text-xs font-semibold tracking-[0.14em] uppercase transition-colors duration-200"
-                      style={{ color: active ? "var(--bg)" : "var(--text-muted)" }}
+                      className="relative block rounded-[var(--r-sm)] px-3 py-2 text-[0.875rem] transition-colors duration-150 hover:text-[var(--text)]"
+                      style={{ color: active ? "var(--text)" : "var(--text-secondary)" }}
                     >
                       {active ? (
                         <span
                           aria-hidden
-                          className="absolute inset-0 rounded-full bg-[var(--text)] transition-opacity duration-200"
+                          className="absolute inset-x-3 -bottom-px h-0.5 rounded-full bg-[var(--accent)]"
                         />
                       ) : null}
                       <span className="relative z-10">{link.label}</span>
@@ -257,10 +257,10 @@ export function Header({ title, navLinks, profile }: HeaderProps) {
             <motion.button
               type="button"
               onClick={toggleTheme}
-              whileTap={{ scale: 0.9 }}
+              whileTap={{ scale: 0.98 }}
               transition={SPRING}
               aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-              className="relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-full border border-[var(--hairline)] text-[var(--text-secondary)] transition-colors hover:border-[var(--hairline-strong)] hover:text-[var(--text)]"
+              className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-[var(--r-sm)] border border-[var(--hairline)] text-[var(--text-secondary)] transition-colors hover:border-[var(--hairline-strong)] hover:text-[var(--text)]"
             >
               <AnimatePresence mode="wait" initial={false}>
                 <motion.span
@@ -288,12 +288,12 @@ export function Header({ title, navLinks, profile }: HeaderProps) {
             <motion.button
               type="button"
               onClick={() => setMenuOpen((open) => !open)}
-              whileTap={{ scale: 0.9 }}
+              whileTap={{ scale: 0.98 }}
               transition={SPRING}
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
-              className="relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-full border border-[var(--hairline)] text-[var(--text)] lg:hidden"
+              className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-[var(--r-sm)] border border-[var(--hairline)] text-[var(--text)] lg:hidden"
             >
               <AnimatePresence mode="wait" initial={false}>
                 <motion.span

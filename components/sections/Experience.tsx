@@ -10,7 +10,7 @@ import {
   type Variants,
 } from "framer-motion";
 import { SectionHeading } from "@/components/sections/SectionHeading";
-import { Reveal, StaggerGroup, Counter, SpotlightCard, fadeUp, VIEWPORT, DURATION, EASE_OUT } from "@noirly-dev/ui/motion";
+import { Reveal, StaggerGroup, SpotlightCard, fadeUp, VIEWPORT, DURATION, EASE_OUT } from "@noirly-dev/ui/motion";
 import { profile as defaultProfile } from "@/data/profile";
 import { workExperience as defaultExperience } from "@/data/experience";
 import type { Profile } from "@/data/profile";
@@ -143,19 +143,6 @@ function TimelineEntry({ job, index }: TimelineEntryProps) {
           <div className="relative p-6 md:col-span-4 md:p-8">
             <h3 className="display-md">{job.role}</h3>
 
-            {/* Accent underline, drawn after the role has landed. */}
-            <motion.span
-              aria-hidden
-              className="mt-4 block h-px w-12 origin-left bg-[var(--accent)]"
-              initial={{ scaleX: 0 }}
-              whileInView={{ scaleX: 1 }}
-              viewport={VIEWPORT}
-              transition={{
-                delay: base + BEAT.underline,
-                duration: DURATION.slow,
-                ease: EASE_OUT,
-              }}
-            />
 
             <Reveal
               as="p"
@@ -182,7 +169,7 @@ function TimelineEntry({ job, index }: TimelineEntryProps) {
                 className="mt-7 flex items-end gap-3"
               >
                 <p className="numeral text-[2rem] leading-none">
-                  <Counter value={tenure.years} suffix="+" />
+                  {tenure.years}+
                 </p>
                 <p className="mono-label leading-snug">
                   years
@@ -195,12 +182,7 @@ function TimelineEntry({ job, index }: TimelineEntryProps) {
             {tenure?.current ? (
               <Reveal variants={fadeUp} delay={base + BEAT.status} className="mt-5">
                 <span className="chip inline-flex items-center gap-2">
-                  <motion.span
-                    aria-hidden
-                    className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]"
-                    animate={{ opacity: [1, 0.25, 1] }}
-                    transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
-                  />
+                  <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-[var(--positive)]" />
                   Current role
                 </span>
               </Reveal>
@@ -290,7 +272,7 @@ export function Experience({
     <section id="experience" className="section-rule relative">
       <div className="shell section-y">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <SectionHeading index="03" eyebrow="Career" title="Work Experience" />
+          <SectionHeading index="03" eyebrow="Career" title="Work experience" />
           <Reveal variants={fadeUp} delay={0.1}>
             <p className="lede max-w-sm md:text-right">
               {profile.experienceSubtitle}

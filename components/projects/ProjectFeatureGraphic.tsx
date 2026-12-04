@@ -234,13 +234,13 @@ export function ProjectFeatureGraphic({
       <div className="relative z-10 flex flex-1 flex-col">
         <div className="h-1 w-16 rounded-full bg-[var(--accent)]" />
 
-        <p className="mono-label mt-6 text-[var(--text-muted)]">NOIRLY · FEATURED PROJECT</p>
+        <p className="mono-label mt-6 text-[var(--text-muted)]">Noirly · Featured project</p>
 
-        <span className="mt-4 inline-flex w-fit items-center rounded-full border border-[var(--accent)]/40 bg-[var(--accent-soft)] px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-[var(--accent)]">
+        <span className="chip mt-4 w-fit">
           {type}
         </span>
 
-        <h3 className="font-display mt-5 max-w-[14ch] text-3xl font-semibold leading-tight tracking-tight text-[var(--text)] md:text-4xl lg:text-[2.75rem]">
+        <h3 className="display-lg mt-5 max-w-[14ch] text-[var(--text)]">
           {title}
         </h3>
 
@@ -325,7 +325,7 @@ export function ProjectLogo({
   return (
     <span
       className={cn(
-        "flex h-12 w-12 shrink-0 items-center justify-center rounded-[var(--r-md)] border border-[var(--hairline)] bg-[var(--accent-soft)] font-display text-sm font-semibold text-[var(--accent)]",
+        "flex h-12 w-12 shrink-0 items-center justify-center rounded-[var(--r-md)] border border-[var(--hairline)] bg-[var(--accent-soft)] font-display text-sm font-medium text-[var(--accent)]",
         className,
       )}
       aria-hidden

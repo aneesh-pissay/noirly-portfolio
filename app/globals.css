@@ -47,7 +47,7 @@
   height: 68%;
 }
 
-/* Featured project SVG logos — tinted with the active theme accent */
+/* Featured project SVG logos, drawn in the text colour */
 .project-logo-mark {
   display: inline-flex;
   align-items: center;
@@ -59,9 +59,11 @@
   border: 1px solid var(--hairline);
 }
 
+/* Neutral: the accent is kept for where you are, and a row of project marks
+   all in gold read as decoration. */
 .project-logo-mark--svg {
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: var(--surface-2);
+  color: var(--text);
 }
 
 .project-logo-mark-inner {
@@ -81,26 +83,26 @@
 
 /* Override any remaining hardcoded SVG palette. */
 .project-logo-mark-inner svg g[stroke]:not([stroke="none"]) {
-  stroke: var(--accent) !important;
+  stroke: currentColor !important;
 }
 
 .project-logo-mark-inner svg [fill]:not([fill="none"]) {
-  fill: var(--accent) !important;
+  fill: currentColor !important;
 }
 
 .project-logo-mark-inner svg [stroke]:not([stroke="none"]) {
-  stroke: var(--accent) !important;
+  stroke: currentColor !important;
 }
 
 .project-logo-mark-inner svg path:not([fill="none"]):not([stroke]) {
-  fill: var(--accent) !important;
+  fill: currentColor !important;
 }
 
 /* Stroke only — never clear the fill here. Solid marks (Identity, Split) carry
    a stroke purely to round their corners; line marks already arrive with an
    explicit fill="none" from the theming step. */
 .project-logo-mark-inner svg path[stroke]:not([stroke="none"]) {
-  stroke: var(--accent) !important;
+  stroke: currentColor !important;
 }
 
 @media (max-width: 767px) {
@@ -109,8 +111,4 @@
     min-height: 5.5rem;
   }
 
-  .hero-aura {
-    width: min(18rem, 70vw) !important;
-    height: min(18rem, 70vw) !important;
-  }
 }

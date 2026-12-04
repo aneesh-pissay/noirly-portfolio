@@ -123,8 +123,8 @@ export function Work({
       <div className="shell section-y">
         <SectionHeading
           index="04"
-          eyebrow="Selected Work"
-          title="Featured Projects"
+          eyebrow="Selected work"
+          title="Featured projects"
           subtitle={profile.workSubtitle}
           className="max-w-2xl"
         />

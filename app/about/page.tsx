@@ -9,7 +9,7 @@ export default async function AboutPage() {
     <section id="about" className="spacing-section bg-background">
       <div className="spacing-container container mx-auto">
         <div className="mx-auto max-w-6xl">
-          <h2 className="mb-16 text-center text-3xl font-bold text-foreground">About Me</h2>
+          <h2 className="page-title mb-12">About me</h2>
 
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
             <div className="space-y-6">
@@ -40,7 +40,7 @@ export default async function AboutPage() {
                       unoptimized
                     />
                   ) : (
-                    <span className="text-7xl font-bold text-muted-foreground">
+                    <span className="display-xl text-[var(--text-muted)]">
                       {profile.name.charAt(0)}
                     </span>
                   )}

@@ -82,7 +82,7 @@ export function ProjectsCatalog({ projects }: ProjectsCatalogProps) {
   return (
     <section id="projects" className="spacing-section bg-background">
       <div className="spacing-container container mx-auto max-w-6xl">
-        <h2 className="mb-12 text-center text-3xl font-bold text-foreground">Featured Projects</h2>
+        <h2 className="page-title mb-12">Featured projects</h2>
         <Tabs defaultValue="Web" className="w-full">
           <TabsList className="mx-auto mb-8 grid w-full max-w-md grid-cols-2">
             <TabsTrigger

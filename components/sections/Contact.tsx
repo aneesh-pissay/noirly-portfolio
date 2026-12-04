@@ -64,7 +64,7 @@ export function Contact({ profile = defaultProfile }: { profile?: Profile }) {
             mailto: link, which does nothing without a configured mail app. */}
         <StaggerGroup gap={0.09} delay={0.1} className="mx-auto mt-10 max-w-3xl">
           <RevealItem variants={fadeUp}>
-            <SpotlightCard animateIn={false} lift={false}>
+            <SpotlightCard animateIn={false} >
               <ContactForm email={profile.contact.email} />
             </SpotlightCard>
           </RevealItem>

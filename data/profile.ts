@@ -41,9 +41,9 @@ export interface Profile {
 export const profile: Profile = {
   name: "Aneesh Pissay",
   role: "Full Stack Developer",
-  badge: "FULL STACK DEVELOPER • 5+ YEARS EXPERIENCE",
-  title: "Building Scalable",
-  titleAccent: "Web & Mobile Experiences",
+  badge: "Full stack developer · 5+ years",
+  title: "Building scalable",
+  titleAccent: "web and mobile products",
   description:
     "Full stack software design and delivery — responsive interfaces, mobile apps, APIs, databases, and production deployments.",
   heroStats: [
@@ -65,7 +65,7 @@ export const profile: Profile = {
     "Cross-platform mobile with React Native",
     "Node.js backends, MongoDB, AWS, and Docker",
   ],
-  experienceSubtitle: "Chronology of building production-grade web and mobile systems.",
+  experienceSubtitle: "Production web and mobile systems, most recent first",
   secondaryCta: "Get in touch",
   stackSubtitle: "Technologies used for full stack web and mobile engineering",
   servicesSubtitle: "Areas of technical focus",
