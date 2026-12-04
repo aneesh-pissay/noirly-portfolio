@@ -27,6 +27,7 @@ const nextConfig: NextConfig = {
   },
   transpilePackages: ["@noirly-dev/ui"],
   experimental: {
+    agentUpgrade: "security",
     optimizePackageImports: ["lucide-react", "@mdi/js", "@mdi/react", "framer-motion"],
   },
   turbopack: {
