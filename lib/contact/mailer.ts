@@ -1,6 +1,5 @@
 import nodemailer from "nodemailer";
 import type { Transporter } from "nodemailer";
-import { DEFAULT_THEME_ID, getTheme, NOIRLY_THEMES } from "@noirly-dev/ui/themes";
 
 /**
  * SMTP delivery for contact-form enquiries — the same setup as Noirly
@@ -65,9 +64,13 @@ function rgba(hex: string, alpha: number): string {
   return `rgba(${parseInt(h.slice(0, 2), 16)},${parseInt(h.slice(2, 4), 16)},${parseInt(h.slice(4, 6), 16)},${alpha})`;
 }
 
-/** The site's default theme in light mode — reads cleanly in any inbox. */
+/** Fixed email colours (the gold palette in light mode) — reads cleanly in any inbox. */
 function palette() {
-  const { bg, surface, text, accent, accentInk } = (getTheme(DEFAULT_THEME_ID) ?? NOIRLY_THEMES[0]!).light;
+  const bg = "#fafafa";
+  const surface = "#ffffff";
+  const text = "#171717";
+  const accent = "#7a5e00";
+  const accentInk = "#ffffff";
   return {
     bg,
     surface,

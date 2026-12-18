@@ -3,12 +3,6 @@ import { profile, type Profile } from "@/data/profile";
 import { allProjects, featuredProjects, type Project } from "@/data/projects";
 import { projects as catalogProjects, type Project as CatalogProject } from "@/data/projects/index";
 import { workExperience, type WorkExperience } from "@/data/experience";
-import { DEFAULT_THEME_ID } from "@/lib/themes/index";
-
-export interface PortfolioTheme {
-  id: string;
-  name: string;
-}
 
 export interface PortfolioContent {
   profile: Profile;
@@ -20,7 +14,6 @@ export interface PortfolioContent {
   experience: WorkExperience[];
   skills: Skill[];
   skillCards: SkillCard[];
-  theme: PortfolioTheme;
 }
 
 /**
@@ -35,7 +28,6 @@ const content: PortfolioContent = {
   experience: workExperience,
   skills,
   skillCards,
-  theme: { id: DEFAULT_THEME_ID, name: "Warm Gold" },
 };
 
 export async function getPortfolioContent(): Promise<PortfolioContent> {

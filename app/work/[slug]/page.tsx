@@ -1,13 +1,9 @@
+import { KitScripts } from "@/components/site/KitScripts";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from "lucide-react";
-import {
-  ProjectFeatureGraphic,
-  ProjectLogo,
-} from "@/components/projects/ProjectFeatureGraphic";
 import { allProjects, getProject } from "@/data/projects";
 import { profile } from "@/data/profile";
+import { SHOW_PROJECTS } from "@/lib/site";
 
 /** Only the slugs in data/projects.ts exist; anything else is a 404. */
 export const dynamicParams = false;
@@ -45,6 +41,7 @@ export default async function CaseStudyPage({
 }: {
   params: Promise<{ slug: string }>;
 }) {
+  if (!SHOW_PROJECTS) notFound();
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) notFound();
@@ -54,151 +51,67 @@ export default async function CaseStudyPage({
   const { caseStudy } = project;
 
   return (
-    <article className="relative">
-      <div className="shell pt-10 pb-16 md:pt-14 lg:pb-24">
-        <Link
-          href="/work"
-          className="mono-label inline-flex items-center gap-2 transition-colors hover:text-[var(--text)]"
-        >
-          <ArrowLeft size={13} aria-hidden />
-          All work
-        </Link>
+    <article className="page" aria-labelledby="case-h">
+      <div className="wrap">
+        <p><a className="link link--back" href="/work">All work</a></p>
 
-        {/* Header */}
-        <header className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
-          <div>
-            <div className="flex items-center gap-4">
-              <ProjectLogo title={project.title} logo={project.logo} />
-              <p className="eyebrow">
-                {String(index + 1).padStart(2, "0")} — {project.type}
-              </p>
-            </div>
-            <h1 className="display-xl mt-6 text-[var(--text)]">{project.title}</h1>
-            <p className="lede mt-5 max-w-2xl">{project.description}</p>
-          </div>
-
-          <div className="flex flex-wrap gap-3">
-            <a
-              href={project.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-solid"
-            >
-              Visit live product
-              <ArrowUpRight size={14} aria-hidden />
-            </a>
-            <Link href="/#contact" className="btn btn-ghost">
-              Start a similar project
-            </Link>
+        <header className="case-head">
+          {project.logo ? <img src={project.logo} alt={`${project.title} logo`} width={96} height={96} /> : null}
+          <div className="stack-4">
+            <p className="muted">{project.type}</p>
+            <h1 id="case-h">{project.title}</h1>
           </div>
         </header>
-
-        {/* Plate — decorative, and it repeats the title, so it is left out on
-            phones where it would sit directly under the heading it echoes. */}
-        <div className="surface mt-12 hidden overflow-hidden rounded-[var(--r-lg)] md:block">
-          <div className="flex min-h-[280px] bg-[var(--bg-deep)] lg:min-h-[380px]">
-            <ProjectFeatureGraphic title={project.title} type={project.type} />
-          </div>
+        <p className="page__lead">{project.description}</p>
+        <div className="btn-row">
+          <a className="btn btn--primary" href="/#contact-form">Get in touch</a>
+          <a className="btn btn--secondary" href={project.url} target="_blank" rel="noopener noreferrer">
+            Visit the live product
+          </a>
         </div>
 
-        {/* Body */}
-        <div className="mt-12 grid grid-cols-1 md:mt-14 gap-12 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-16">
-          <aside className="lg:sticky lg:top-28 lg:self-start">
-            <dl className="space-y-6">
-              <div>
-                <dt className="mono-label">Category</dt>
-                <dd className="copy mt-2">
-                  {project.type} · {project.category}
-                </dd>
-              </div>
-              <div>
-                <dt className="mono-label">Stack</dt>
-                <dd className="mt-3">
-                  <ul className="flex flex-wrap gap-2">
-                    {project.stack.map((tag) => (
-                      <li key={tag} className="chip">
-                        {tag}
-                      </li>
-                    ))}
-                  </ul>
-                </dd>
-              </div>
-              <div>
-                <dt className="mono-label">Live</dt>
-                <dd className="copy mt-2">
-                  <a
-                    href={project.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 underline-offset-4 hover:underline"
-                  >
-                    {new URL(project.url).hostname}
-                    <ArrowUpRight size={13} aria-hidden />
-                  </a>
-                </dd>
-              </div>
-            </dl>
-          </aside>
-
-          <div className="max-w-3xl space-y-12">
-            <section>
-              <h2 className="display-md text-[var(--text)]">The problem</h2>
-              <p className="copy mt-4">{caseStudy.problem}</p>
-            </section>
-
-            <section>
-              <h2 className="display-md text-[var(--text)]">What I built</h2>
-              <p className="copy mt-4">{caseStudy.approach}</p>
-            </section>
-
-            <section>
-              <h2 className="display-md text-[var(--text)]">Highlights</h2>
-              <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {caseStudy.highlights.map((item) => (
-                  <li key={item} className="flex items-start gap-3">
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[var(--hairline-strong)]">
-                      <Check size={11} aria-hidden />
-                    </span>
-                    <span className="copy">{item}</span>
-                  </li>
-                ))}
+        <div className="case-cols">
+          <div className="prose">
+            <h2>The problem</h2>
+            <p>{caseStudy.problem}</p>
+            <h2>What I built</h2>
+            <p>{caseStudy.approach}</p>
+            <h2>Highlights</h2>
+            <ul className="rows rows--plain">
+              {caseStudy.highlights.map((item) => (
+                <li key={item}><span className="rows__name">{item}</span></li>
+              ))}
+            </ul>
+          </div>
+          <aside className="stack-6" aria-label="Project details">
+            <div className="stack-2">
+              <h2>Stack</h2>
+              <ul className="meta">
+                {project.stack.map((s) => <li key={s} className="chip">{s}</li>)}
               </ul>
-            </section>
-          </div>
+            </div>
+            <div className="stack-2">
+              <h2>Live</h2>
+              <p>
+                <a className="link" href={project.url} target="_blank" rel="noopener noreferrer">
+                  {new URL(project.url).hostname}
+                </a>
+              </p>
+            </div>
+            <div className="stack-2">
+              <h2>Have a project like this in mind?</h2>
+              <p>{profile.ctaSubtitle}</p>
+            </div>
+          </aside>
         </div>
 
-        {/* Call to action */}
-        <div className="surface mt-16 flex flex-col items-start justify-between gap-6 rounded-[var(--r-lg)] p-7 md:flex-row md:items-center md:p-9">
-          <div>
-            <p className="display-md text-[var(--text)]">Have a project like this in mind?</p>
-            <p className="copy mt-2">{profile.ctaSubtitle}</p>
-          </div>
-          <Link href="/#contact" className="btn btn-solid shrink-0">
-            Start a conversation
-            <ArrowRight size={14} aria-hidden />
-          </Link>
-        </div>
-
-        {/* Next project */}
         {next && next.slug !== project.slug ? (
-          <Link
-            href={`/work/${next.slug}`}
-            className="group mt-10 flex items-center justify-between gap-6 border-t border-[var(--hairline)] pt-8"
-          >
-            <span>
-              <span className="mono-label">Next project</span>
-              <span className="display-md mt-2 block text-[var(--text)] transition-colors group-hover:text-[var(--accent)]">
-                {next.title}
-              </span>
-            </span>
-            <ArrowRight
-              size={20}
-              aria-hidden
-              className="shrink-0 transition-transform duration-300 group-hover:translate-x-1"
-            />
-          </Link>
+          <p>
+            <a className="link" href={`/work/${next.slug}`}>Next project: {next.title}</a>
+          </p>
         ) : null}
       </div>
+      <KitScripts />
     </article>
   );
 }

@@ -1,20 +1,19 @@
-import './privacy-policy.css';
-
+import { KitScripts } from "@/components/site/KitScripts";
 export default function NoirlyMessengerPrivacyPolicy() {
   return (
-    <div className="min-h-screen bg-white">
-      <div className="privacy-body">
-        <div className="privacy-container">
-          <h1 className="privacy-h1">Privacy Policy</h1>
-          <div className="privacy-meta">Last updated: <span className="privacy-highlight">October 16, 2025</span> — Noirly Messenger by <strong>Aneesh Pissay</strong></div>
+    <article className="page">
+      <div className="wrap">
+        <div className="prose">
+          <h1>Privacy Policy</h1>
+          <div>Last updated: <span>October 16, 2025</span> — Noirly Messenger by <strong>Aneesh Pissay</strong></div>
           
-          <div className="privacy-section">
-            <h2 className="privacy-h2">Overview</h2>
-            <p>This Privacy Policy describes how <strong>Aneesh Pissay</strong> (&quot;I&quot;, &quot;me&quot;, or &quot;my&quot;) collects, uses, and shares information for the mobile application <span className="privacy-highlight">&quot;Noirly Messenger&quot;</span> (the &quot;App&quot;). This App is developed and published by an individual hobby developer.</p>
+          <div>
+            <h2>Overview</h2>
+            <p>This Privacy Policy describes how <strong>Aneesh Pissay</strong> (&quot;I&quot;, &quot;me&quot;, or &quot;my&quot;) collects, uses, and shares information for the mobile application <span>&quot;Noirly Messenger&quot;</span> (the &quot;App&quot;). This App is developed and published by an individual hobby developer.</p>
           </div>
 
-          <div className="privacy-section">
-            <h2 className="privacy-h2">1. Information I Collect</h2>
+          <div>
+            <h2>1. Information I Collect</h2>
             <p>I may collect and process the following types of information:</p>
             <ul>
               <li><strong>Account Information:</strong> When you sign in (e.g. Google Sign-In) I may collect your name, email address and profile information.</li>
@@ -28,8 +27,8 @@ export default function NoirlyMessengerPrivacyPolicy() {
             </ul>
           </div>
 
-          <div className="privacy-section">
-            <h2 className="privacy-h2">2. Why I Collect Data</h2>
+          <div>
+            <h2>2. Why I Collect Data</h2>
             <p>I collect data to:</p>
             <ul>
               <li>Provide core messaging features (send/receive messages, media, voice/video calls).</li>
@@ -41,22 +40,22 @@ export default function NoirlyMessengerPrivacyPolicy() {
             </ul>
           </div>
 
-          <div className="privacy-section">
-            <h2 className="privacy-h2">3. Third-Party Services</h2>
+          <div>
+            <h2>3. Third-Party Services</h2>
             <p>The App uses third-party services which may independently collect information. These include (but are not limited to):</p>
             <ul>
-              <li><span className="privacy-highlight">Firebase</span> (Authentication, Firestore, Storage, Analytics, Crashlytics, Cloud Messaging)</li>
-              <li><span className="privacy-highlight">Google Sign-In</span></li>
-              <li><span className="privacy-highlight">Notifee</span> (notifications)</li>
-              <li><span className="privacy-highlight">Stream / WebRTC</span> or other video/voice SDKs</li>
-              <li><span className="privacy-highlight">Google Maps</span> (if map features are enabled)</li>
+              <li><span>Firebase</span> (Authentication, Firestore, Storage, Analytics, Crashlytics, Cloud Messaging)</li>
+              <li><span>Google Sign-In</span></li>
+              <li><span>Notifee</span> (notifications)</li>
+              <li><span>Stream / WebRTC</span> or other video/voice SDKs</li>
+              <li><span>Google Maps</span> (if map features are enabled)</li>
               <li>Any SDKs for file picking, sharing, or cloud integration</li>
             </ul>
             <p>These services have their own privacy policies and you should review them before using the App.</p>
           </div>
 
-          <div className="privacy-section">
-            <h2 className="privacy-h2">4. Data Storage & Retention</h2>
+          <div>
+            <h2>4. Data Storage & Retention</h2>
             <ul>
               <li>Messages and media you send may be stored on Firestore or Cloud Storage to enable syncing and delivery.</li>
               <li>I retain data only as long as necessary to provide the service and comply with legal obligations.</li>
@@ -64,8 +63,8 @@ export default function NoirlyMessengerPrivacyPolicy() {
             </ul>
           </div>
 
-          <div className="privacy-section">
-            <h2 className="privacy-h2">5. Data Sharing & Disclosure</h2>
+          <div>
+            <h2>5. Data Sharing & Disclosure</h2>
             <ul>
               <li>I will <strong>not sell</strong> your personal data.</li>
               <li>I may share data with the third-party providers listed above to provide functionality (e.g., Firebase for storage and messaging).</li>
@@ -73,33 +72,34 @@ export default function NoirlyMessengerPrivacyPolicy() {
             </ul>
           </div>
 
-          <div className="privacy-section">
-            <h2 className="privacy-h2">6. Security</h2>
+          <div>
+            <h2>6. Security</h2>
             <p>I take reasonable measures to protect data (transport encryption, authentication, secure cloud storage). However, no system is 100% secure — use caution with sensitive information.</p>
           </div>
 
-          <div className="privacy-section">
-            <h2 className="privacy-h2">7. Children&apos;s Privacy</h2>
+          <div>
+            <h2>7. Children&apos;s Privacy</h2>
             <p>The App is not directed to children under 13. I do not knowingly collect personal information from children under 13.</p>
           </div>
 
-          <div className="privacy-section">
-            <h2 className="privacy-h2">8. Your Rights</h2>
+          <div>
+            <h2>8. Your Rights</h2>
             <p>Depending on your jurisdiction you may have rights to access, correct, or delete your data. To exercise these rights contact the developer at the email below.</p>
           </div>
 
-          <div className="privacy-section">
-            <h2 className="privacy-h2">9. Changes to This Policy</h2>
+          <div>
+            <h2>9. Changes to This Policy</h2>
             <p>I may update this Privacy Policy; the &quot;Last updated&quot; date above will reflect changes.</p>
           </div>
 
-          <div className="privacy-section">
-            <h2 className="privacy-h2">Contact</h2>
+          <div>
+            <h2>Contact</h2>
             <p>If you have questions or want to request data deletion, contact:</p>
-            <p><strong>Email:</strong> <span className="privacy-highlight">aneeshpissay330@gmail.com</span></p>
+            <p><strong>Email:</strong> <span>aneeshpissay330@gmail.com</span></p>
           </div>
         </div>
       </div>
-    </div>
+      <KitScripts />
+    </article>
   );
 }

@@ -1,183 +1,147 @@
 import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
-import { NoirlyHead, noirlyFontClassName, SiteBackground } from "@noirly-dev/ui";
-import { Header } from "@/components/Header";
-import { DeferredFooter } from "@/components/DeferredFooter";
-import { MotionProvider } from "@noirly-dev/ui/motion";
-import { FaviconTheme } from "@/components/FaviconTheme";
-import { ThemeProvider } from "@/components/ThemeProvider";
-import { DeferredStyles } from "@/components/DeferredStyles";
+import { SiteHeader } from "@/components/site/SiteHeader";
+import { SiteFooter } from "@/components/site/SiteFooter";
+import { THEME_BOOT, THEME_CSS } from "@/lib/themes";
 import { getPortfolioContent } from "@/lib/content/server";
-import "./globals.css";
-
-const navLinks = [
-  { label: "Home", href: "/#home" },
-  { label: "About", href: "/#about" },
-  { label: "Stack", href: "/#stack" },
-  { label: "Experience", href: "/#experience" },
-  { label: "Work", href: "/#work" },
-  { label: "Contact", href: "/#contact" },
-];
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
+  themeColor: "#dfdedb",
 };
 
 export async function generateMetadata(): Promise<Metadata> {
-  const content = await getPortfolioContent();
-  const { profile } = content;
-  const title = `Noirly Portfolio · ${profile.name}`;
+  const { profile } = await getPortfolioContent();
+  const title = `${profile.name}: full stack web and mobile developer`;
+  const description =
+    "Full stack developer with 5+ years in production: web apps, mobile apps, APIs, databases and release pipelines, built end to end.";
 
   return {
     metadataBase: new URL("https://www.aneesh-pissay.in"),
-    // Child pages set a short title ("Work", "Noirly Flow — …") and inherit
-    // the site name from the template.
-    title: { default: title, template: "%s · Noirly Portfolio" },
+    // Child pages set a short title ("Work", "Noirly Flow") and inherit the name from the template.
+    title: { default: title, template: `%s · ${profile.name}` },
     alternates: { canonical: "/" },
-    description: profile.description,
+    description,
     icons: {
       icon: [
-        {
-          url: "/favicon-light-48.png",
-          type: "image/png",
-          sizes: "48x48",
-          media: "(prefers-color-scheme: light)",
-        },
-        {
-          url: "/favicon-dark-48.png",
-          type: "image/png",
-          sizes: "48x48",
-          media: "(prefers-color-scheme: dark)",
-        },
-        {
-          url: "/favicon-light-192.png",
-          type: "image/png",
-          sizes: "192x192",
-          media: "(prefers-color-scheme: light)",
-        },
-        {
-          url: "/favicon-dark-192.png",
-          type: "image/png",
-          sizes: "192x192",
-          media: "(prefers-color-scheme: dark)",
-        },
+        { url: "/favicon-light-48.png", type: "image/png", sizes: "48x48", media: "(prefers-color-scheme: light)" },
+        { url: "/favicon-dark-48.png", type: "image/png", sizes: "48x48", media: "(prefers-color-scheme: dark)" },
+        { url: "/favicon-light-192.png", type: "image/png", sizes: "192x192", media: "(prefers-color-scheme: light)" },
+        { url: "/favicon-dark-192.png", type: "image/png", sizes: "192x192", media: "(prefers-color-scheme: dark)" },
       ],
-      apple: [
-        {
-          url: "/apple-icon.png",
-          type: "image/png",
-          sizes: "180x180",
-        },
-      ],
+      apple: [{ url: "/apple-icon.png", type: "image/png", sizes: "180x180" }],
     },
     openGraph: {
       title,
-      description: profile.description,
+      description,
       url: "https://www.aneesh-pissay.in",
       siteName: "Noirly Portfolio",
-      // Share images come from the opengraph-image files next to each page.
       type: "website",
     },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description: profile.description,
-    },
+    twitter: { card: "summary_large_image", title, description },
     manifest: "/manifest.webmanifest",
+    other: { "site-kind": "software", "page-type": "software" },
   };
 }
 
-export default async function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  const [content, headerList] = await Promise.all([
-    getPortfolioContent(),
-    headers(),
-  ]);
+/* The dealt palette and pairing, exactly as `start.mjs css --page software --palette stone-blueprint
+   --type epilogue --radius sharp` printed it (the kit: public/assets, tasteskill 2.5.1). */
+const ROOT_TOKENS = `:root {
+  --p-bg: #dfdedb; --p-surface: #d3d2ce; --p-ink: #26251e; --p-muted: #5a5850;
+  --p-accent: #2456d6; --p-accent-ink: #ffffff; --p-action: #2456d6; --p-action-ink: #ffffff;
+  --p-inv-bg: #26251e; --p-inv-surface: #313029; --p-inv-ink: #dfdedb; --p-inv-muted: #9e9d99;
+  --p-inv-accent: #dfdedb; --p-inv-accent-ink: #26251e; --p-inv-action: #dfdedb; --p-inv-action-ink: #26251e;
+  --font-display: "Epilogue", system-ui, sans-serif;
+  --font-text: "Epilogue", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.045em;
+  --ly-scale: 0.97;
+}`;
+
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const [content, headerList] = await Promise.all([getPortfolioContent(), headers()]);
   const nonce = headerList.get("x-nonce") ?? undefined;
-  const { profile } = content;
+  const { profile, allProjects: projects } = content;
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "WebSite",
-        name: "Noirly Portfolio",
-        url: "https://www.aneesh-pissay.in/",
-      },
+      { "@type": "WebSite", name: "Noirly Portfolio", url: "https://www.aneesh-pissay.in/" },
       {
         "@type": "Person",
         name: profile.name,
+        jobTitle: profile.role,
         url: "https://www.aneesh-pissay.in/",
         image: "https://www.aneesh-pissay.in/favicon-light-192.png",
-      },
-      {
-        "@type": "Organization",
-        name: "Noirly Portfolio",
-        url: "https://www.aneesh-pissay.in/",
-        logo: "https://www.aneesh-pissay.in/favicon-light-192.png",
       },
     ],
   };
 
   return (
-    <html lang="en" className="dark" suppressHydrationWarning data-theme={content.theme.id}>
+    // The kit's scripts set classes on <html> before React hydrates (the hero's entrance guard).
+    <html
+      lang="en"
+      data-type="software"
+      data-radius="sharp"
+      data-ground="sage"
+      data-buttons="pill"
+      data-motion=""
+      suppressHydrationWarning
+    >
       <head>
-        <NoirlyHead themeId={content.theme.id} nonce={nonce} />
-        <style
+        <link rel="stylesheet" href="/fonts/fonts.css" />
+        <link rel="stylesheet" href="/assets/system.css" />
+        <link rel="stylesheet" href="/assets/ui/cards.css" />
+        <link rel="stylesheet" href="/assets/motion/motion.css" />
+        <link rel="stylesheet" href="/assets/backgrounds/backgrounds.css" />
+        <link rel="stylesheet" href="/assets/layout/layout.css" />
+        <link rel="stylesheet" href="/assets/icons/icon.css" />
+        <style dangerouslySetInnerHTML={{ __html: ROOT_TOKENS }} />
+        <style dangerouslySetInnerHTML={{ __html: THEME_CSS }} />
+        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />
+        <link rel="stylesheet" href="/assets/ui/base.css" />
+        <link rel="stylesheet" href="/assets/ui/code/fragment.css" />
+        <link rel="stylesheet" href="/assets/ui/files/fragment.css" />
+        <link rel="stylesheet" href="/assets/ui/pipeline-board/fragment.css" />
+        <link rel="stylesheet" href="/assets/diagrams/diagram.css" />
+        <link rel="stylesheet" href="/site.css" />
+        <script
           nonce={nonce}
           dangerouslySetInnerHTML={{
-            __html: `@media(max-width:767px),(pointer:coarse){[style*="opacity:0"],[style*="opacity: 0"]{opacity:1!important}[style*="translateY(110%)"],[style*="translateY(8px)"],[style*="translateY(-24px)"]{transform:none!important}[style*="blur(8px)"]{filter:none!important}}`,
+            __html:
+              "document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700);" +
+              "document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)",
           }}
         />
+        <script nonce={nonce} src="/assets/backgrounds/backgrounds.js" />
+        <link rel="modulepreload" href="/assets/moments/moments.js" />
+        <link rel="modulepreload" href="/assets/moments/lib.js" />
+        <link rel="modulepreload" href="/assets/moments/word-highlight/moment.js" />
         <script
           type="application/ld+json"
           nonce={nonce}
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body
-        className={`${noirlyFontClassName} flex min-h-dvh flex-col antialiased`}
-      >
+      <body>
         {/*
-          Framer Motion serialises each element's `initial` state into the SSR
-          HTML (e.g. style="opacity:0"), so with JavaScript disabled the page
-          would render blank. Neutralise those inline states for no-JS readers
-          and crawlers that don't execute scripts.
+          type: software (a full stack developer; the projects are hidden, lib/site.ts)
+          deal: hero centred, nav nav-centre (nav-cards dealt; no photographs, so dealt again), close close-type,
+          footer footer-statement, rhythm dark-band, buttons pill, mark wordmark (the client's own logo replaces it),
+          ground sage, palette stone-blueprint, type epilogue, radius sharp
+          effect: grain-gradient in the hero window (the code editor on this site's contact endpoint)
+          moments: word-highlight in #approach
         */}
-        <noscript>
-          <style
-            dangerouslySetInnerHTML={{
-              __html: `[style*="opacity:0"],[style*="translateY(110%)"],[style*="scale(0)"],[style*="scaleX(0)"],[style*="scaleY(0)"]{opacity:1!important;filter:none!important;transform:none!important}`,
-            }}
-          />
-        </noscript>
-        <a href="#main" className="skip-link">
-          Skip to content
-        </a>
-        <SiteBackground />
-        <DeferredStyles />
-        <FaviconTheme />
-        <ThemeProvider defaultThemeId={content.theme.id}>
-          <MotionProvider>
-            <Header title="Noirly Portfolio" navLinks={navLinks} profile={profile} />
-            {/*
-              No route shutter: pages swap instantly so navigation never waits
-              on an animation. The landmark lives here rather than in
-              app/template.tsx: Next emits the template's client chunk as a
-              <script> without the CSP nonce, so the strict CSP in proxy.ts
-              blocks it and hydration never completes.
-            */}
-            <main id="main" className="flex flex-1 flex-col">
-              {children}
-            </main>
-            <DeferredFooter title="Noirly Portfolio" profile={profile} />
-          </MotionProvider>
-        </ThemeProvider>
+        <SiteHeader profile={profile} projects={projects} />
+        <main id="top">{children}</main>
+        <SiteFooter profile={profile} projects={projects} />
+        <nav className="actionbar" aria-label="Quick actions">
+          <a className="btn btn--primary" href="/#contact-form">Get in touch</a>
+        </nav>
       </body>
     </html>
   );
