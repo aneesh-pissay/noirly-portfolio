@@ -1,16 +1,9 @@
-import { dirname } from "path";
-import { fileURLToPath } from "url";
-import { FlatCompat } from "@eslint/eslintrc";
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
-const compat = new FlatCompat({
-  baseDirectory: __dirname,
-});
+import nextCoreWebVitals from "eslint-config-next/core-web-vitals";
+import nextTypescript from "eslint-config-next/typescript";
 
 const eslintConfig = [
-  ...compat.extends("next/core-web-vitals", "next/typescript"),
+  ...nextCoreWebVitals,
+  ...nextTypescript,
   {
     ignores: [
       "node_modules/**",
@@ -18,7 +11,28 @@ const eslintConfig = [
       "out/**",
       "build/**",
       "next-env.d.ts",
+      "playwright-report/**",
+      "test-results/**",
+      // Copied-in tooling and the design kit: not this app's source.
+      ".agents/**",
+      ".claude/**",
+      ".design-sync/**",
+      ".ds-sync/**",
+      ".taste-skill/**",
+      "ds-bundle/**",
+      "public/assets/**",
     ],
+  },
+  {
+    rules: {
+      // Internal links are plain <a> on purpose: the kit's scripts run once per full page load
+      // (components/site/KitScripts.tsx).
+      "@next/next/no-html-link-for-pages": "off",
+    },
+  },
+  {
+    files: ["scripts/**/*.js"],
+    rules: { "@typescript-eslint/no-require-imports": "off" },
   },
 ];
 

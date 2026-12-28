@@ -64,7 +64,6 @@ export default async function CaseStudyPage({
         </header>
         <p className="page__lead">{project.description}</p>
         <div className="btn-row">
-          <a className="btn btn--primary" href="/#contact-form">Get in touch</a>
           <a className="btn btn--secondary" href={project.url} target="_blank" rel="noopener noreferrer">
             Visit the live product
           </a>
@@ -99,7 +98,7 @@ export default async function CaseStudyPage({
               </p>
             </div>
             <div className="stack-2">
-              <h2>Have a project like this in mind?</h2>
+              <h2>Want to talk about this project?</h2>
               <p>{profile.ctaSubtitle}</p>
             </div>
           </aside>

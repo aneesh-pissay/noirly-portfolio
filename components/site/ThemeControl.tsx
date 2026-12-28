@@ -57,6 +57,8 @@ export function ThemeControl() {
 
   useEffect(() => {
     const s = read();
+    // localStorage is only readable after hydration, so the saved choice arrives in one extra render.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMode(s.mode);
     setAccent(s.accent);
   }, []);
@@ -91,7 +93,9 @@ export function ThemeControl() {
 
   // the latest choice, read at click time: two quick clicks never undo each other
   const cur = useRef<{ mode: Mode; accent: string }>({ mode: "system", accent: DEFAULT_ACCENT });
-  cur.current = { mode, accent };
+  useEffect(() => {
+    cur.current = { mode, accent };
+  }, [mode, accent]);
 
   const choose = useCallback((next: { mode?: Mode; accent?: string }) => {
     const m = next.mode ?? cur.current.mode;

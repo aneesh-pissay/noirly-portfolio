@@ -12,7 +12,7 @@ export type ProjectCategory = "Web" | "Mobile";
 export interface ProjectCaseStudy {
   /** The problem the product solves, in a sentence or two. */
   problem: string;
-  /** What was built and how — the paragraph a client reads. */
+  /** What was built and how — the paragraph a visitor reads. */
   approach: string;
   /** Concrete capabilities, one per line. */
   highlights: string[];

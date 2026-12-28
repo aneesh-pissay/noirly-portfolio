@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-/* The kit's scripts (public/assets, tasteskill 2.5.1): nav, forms, effects, moments, hovers, the hero's
+/* The kit's scripts (public/assets, tasteskill 2.5.1): nav, effects, moments, hovers, the hero's
    loop and the diagram. They change the DOM, so they load only after React has hydrated the page; each
    starts itself on import. Internal links are plain <a>, so every page is a full load and runs them once. */
 const SCRIPTS = [
@@ -22,5 +22,6 @@ export function KitScripts() {
       document.body.appendChild(s);
     }
   }, []);
+
   return null;
 }

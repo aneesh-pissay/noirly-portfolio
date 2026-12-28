@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { existsSync } from "fs";
 import path from "path";
 
 const polyfillPath = path.join(process.cwd(), "lib/modern-polyfill.js");
@@ -10,6 +11,11 @@ const r2Host = process.env.R2_PUBLIC_URL
 const polyfillStub = "./lib/modern-polyfill.js";
 
 const nextConfig: NextConfig = {
+  // Checked at build time, because public/ is not on disk for the server on Vercel.
+  // After adding or removing public/resume.pdf, rebuild (or restart `next dev`).
+  env: {
+    HAS_RESUME: existsSync(path.join(process.cwd(), "public", "resume.pdf")) ? "1" : "",
+  },
   // Vercel packages the build itself via its adapter; the standalone copy step
   // there fails because Turbopack doesn't emit .next/next-server.js.nft.json.
   // Keep standalone for self-hosting (`npm start`).
