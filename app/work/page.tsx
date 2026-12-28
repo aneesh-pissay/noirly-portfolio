@@ -1,6 +1,8 @@
+import { KitScripts } from "@/components/site/KitScripts";
 import type { Metadata } from "next";
-import { WorkGrid } from "@/components/work/WorkGrid";
+import { notFound } from "next/navigation";
 import { allProjects } from "@/data/projects";
+import { SHOW_PROJECTS } from "@/lib/site";
 
 const description =
   "Products designed, built, and shipped end to end — web apps, realtime systems, and the platform services behind them.";
@@ -13,17 +15,31 @@ export const metadata: Metadata = {
 };
 
 export default function WorkPage() {
+  if (!SHOW_PROJECTS) notFound();
   return (
-    <section className="relative">
-      <div className="shell section-y">
-        <p className="eyebrow">Selected work · {allProjects.length} projects</p>
-        <h1 className="display-lg mt-5 max-w-3xl text-[var(--text)]">
-          Products I&apos;ve built and shipped
-        </h1>
-        <p className="lede mt-5 max-w-2xl">{description}</p>
-
-        <WorkGrid projects={allProjects} />
+    <article className="page" aria-labelledby="work-h">
+      <div className="wrap">
+        <h1 id="work-h">Products I&apos;ve built and shipped</h1>
+        <p className="page__lead">{description}</p>
+        <div className="work-grid">
+          {allProjects.map((project) => (
+            <a key={project.slug} className="card card--row" href={`/work/${project.slug}`}>
+              {project.logo ? (
+                <img className="work-logo" src={project.logo} alt="" width={56} height={56} />
+              ) : null}
+              <h2 className="t-card">{project.title}</h2>
+              <p className="muted">{project.type}</p>
+              <p>{project.description}</p>
+              <ul className="meta">
+                {project.stack.map((s) => (
+                  <li key={s} className="chip">{s}</li>
+                ))}
+              </ul>
+            </a>
+          ))}
+        </div>
       </div>
-    </section>
+      <KitScripts />
+    </article>
   );
 }

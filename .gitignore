@@ -50,3 +50,6 @@ __pycache__/
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# design-gate working files (local browser profiles, run logs)
+.taste-skill/

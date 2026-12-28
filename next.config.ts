@@ -27,9 +27,12 @@ const nextConfig: NextConfig = {
   },
   transpilePackages: ["@noirly-dev/ui"],
   experimental: {
-    optimizePackageImports: ["lucide-react", "@mdi/js", "@mdi/react", "framer-motion"],
+    optimizePackageImports: ["@mdi/js", "@mdi/react"],
   },
   turbopack: {
+    // @noirly-dev/ui is linked from ../noirly-ui (its unstyled branch), which
+    // sits outside this folder; Turbopack only reads files under its root.
+    root: path.join(process.cwd(), ".."),
     resolveAlias: {
       "../build/polyfills/polyfill-module": polyfillStub,
       "next/dist/build/polyfills/polyfill-module": polyfillStub,
