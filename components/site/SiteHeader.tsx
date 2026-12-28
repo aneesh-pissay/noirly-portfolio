@@ -9,7 +9,7 @@ const Chev = () => (
   </svg>
 );
 
-/** nav-centre: the logo on the left line, the words in the middle, the main action on the right line.
+/** nav-centre: the logo on the left line, the words in the middle, the theme control on the right line.
  *  The Work menu and the Identity link show only while the projects are shown (lib/site.ts). */
 export function SiteHeader({ profile, projects }: { profile: Profile; projects: Project[] }) {
   const half = Math.ceil(projects.length / 2);
@@ -53,7 +53,6 @@ export function SiteHeader({ profile, projects }: { profile: Profile; projects: 
         </nav>
         <div className="nav__actions">
           <ThemeControl />
-          <a className="btn btn--primary" href="/#contact-form">Get in touch</a>
         </div>
         <button className="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
           <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">

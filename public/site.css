@@ -51,9 +51,6 @@
 @media (max-width: 1023px) { .tool-grid__list { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 639px) { .tool-grid { padding: var(--s-5); } .tool-grid__list { gap: var(--s-5) var(--s-3); } .tool-grid__tile .ic { width: 40px; height: 40px; } }
 
-/* the form on the alternate ground (booking-form recipe) */
-.form-panel { background: var(--g-alt, var(--surface)); padding: var(--s-7); border-radius: var(--r-lg); align-self: start; }
-@media (max-width: 639px) { .form-panel { padding: var(--s-5); } }
 
 /* inner pages: main > article, not screen-sized */
 .page { padding-top: calc(var(--nav) + var(--s-8)); padding-bottom: var(--s-9); }
@@ -85,8 +82,8 @@
 .card__type { display: none; }
 @media (max-width: 1023px) { #work .card__desc { display: none; } #work .card__type { display: block; } }
 @media (min-width: 640px) and (max-width: 1023px) { #work { --h: 1; } #work.g2 > .wrap { display: flex; flex-direction: column; row-gap: var(--s-5); } #work.g2 > .wrap > .group { width: 100%; } #work .wrap > .grid, #work .group > .grid { width: 100%; } #work .grid > .card.span-4 { grid-column: span 4; } #work .panel { --p-h: 180px; } }
-@media (max-width: 639px) { #work { --hm: 1; } #work.g2 > .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 12px; align-content: start; } #work .wrap > .group, #work .wrap > .grid, #work .group > .grid { display: contents; } #work .section-head { grid-column: 1 / -1; } #work .grid > .card.span-4 { grid-column: auto; gap: 8px; } #work .card__type { display: none; } #work .panel { --p-h: 86px; } #work .logo-tile img { width: 48px; height: 48px; } #work h3 { font-size: var(--t-body); } #contact-form { --hm: 2; } footer.closing { --hm: 2; } }
-@media (min-width: 640px) and (max-width: 1023px) { #experience .frame--split { --ratio: 64%; } #experience .at-corner { --ax: max(24px, calc(50% - 194px)) !important; } .form-panel { padding: 0; background: none; } }
+@media (max-width: 639px) { #work { --hm: 1; } #work.g2 > .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 12px; align-content: start; } #work .wrap > .group, #work .wrap > .grid, #work .group > .grid { display: contents; } #work .section-head { grid-column: 1 / -1; } #work .grid > .card.span-4 { grid-column: auto; gap: 8px; } #work .card__type { display: none; } #work .panel { --p-h: 86px; } #work .logo-tile img { width: 48px; height: 48px; } #work h3 { font-size: var(--t-body); } }
+@media (min-width: 640px) and (max-width: 1023px) { #experience .frame--split { --ratio: 64%; } #experience .at-corner { --ax: max(24px, calc(50% - 194px)) !important; } }
 @media (min-width: 1024px) and (max-width: 1279px) { #identity .facts { display: none; } }
 @media (max-width: 359px) { #identity { --hm: 2; } }
 .hero--centred .hero__lead { color: var(--ink); }
@@ -97,24 +94,11 @@
   #identity .facts { display: none; }
   #identity .frame--split { --ratio: 64%; }
 }
-#contact-form textarea { min-height: 220px; }
 
-/* contact links with their real icons */
-.contact-links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s-3); }
-.contact-links a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; }
-.contact-links .ic { flex: none; }
 @media (max-width: 639px) {
-  .contact-links { flex-direction: row; flex-wrap: wrap; column-gap: var(--s-5); row-gap: 0; }
-  #contact-form .grid.fill { display: flex; flex-direction: column; }
-  #contact-form .form-panel { flex: 1 1 auto; display: flex; flex-direction: column; }
-  #contact-form .form { flex: 1 1 auto; display: flex; flex-direction: column; }
-  #contact-form .field--full { flex: 1 1 auto; display: flex; flex-direction: column; }
-  #contact-form .field--full textarea { flex: 1 1 auto; }
   #experience .frame--split { height: 520px; flex: none; } #experience .grid.fill { flex: 1 0 auto; }
   footer.closing > .wrap { grid-template-rows: auto auto; align-content: start; } footer.closing .closing__cta { justify-content: flex-start; }
 }
-.contact-links li, .contact-links a { min-width: 0; max-width: 100%; }
-.contact-links a { overflow-wrap: anywhere; }
 @media (max-width: 639px) { #experience .rows--plain > li { padding-block: 26px; } }
 #experience .frame--lit .dg { --dg-node: #fbfbf8; }
 /* the hero's code editor fills the piece as the app-frame did */
@@ -133,7 +117,6 @@ html[data-mode="dark"] #experience .frame--lit .ui { --fx-bg: var(--ground-surfa
 /* the closing button sits at its own size beside the words, its arrow next to the label */
 @media (min-width: 640px) {
   footer .closing__cta.close--type { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: var(--s-6); }
-  footer .closing__cta.close--type > .btn { align-self: flex-end; flex: none; }
 }
 /* the theme control (components/site/ThemeControl.tsx): a round button in the bar, the menu button's look,
    opening a small panel of mode and accent */
@@ -173,24 +156,18 @@ html[data-mode="dark"] .theme__swatch::before { background: var(--sw-d); }
 .theme__swatch:hover { background: var(--surface); }
 .theme__swatch:hover::before { transform: scale(1.08); }
 .theme__swatch[aria-checked="true"]::before { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--ink); }
-/* in the bar, before the main button; on a tablet and a phone it stays in the bar (the kit sends the bar's
-   other actions to the sheet), and with the phone action bar it stays while the main button goes */
+/* on a tablet and a phone it stays in the bar (the kit sends the bar's actions to the sheet) */
 @media (max-width: 1023px) {
   .nav:not(.is-open) .nav__actions > .theme { display: block; }
-  :root:has(> body > nav.actionbar) .nav:not(.is-open) .nav__actions { display: flex; margin-left: auto; }
-  :root:has(> body > nav.actionbar) .nav:not(.is-open) .nav__actions > .btn--primary { display: none; }
-  :root:has(> body > nav.actionbar) .nav:not(.is-open) .nav__actions + .nav__toggle { margin-left: 0; }
   .nav.is-open .nav__actions > .theme { justify-self: start; }
   .theme__panel { position: fixed; top: calc(var(--nav) + 8px); right: var(--gut); }
 }
-/* dark mode: the Noirly mark and GitHub's mark are drawn in black; on the dark ground they turn white */
-html[data-mode="dark"] :is(.nav__logo-img, .contact-links img[src$="/github.svg"]) { filter: invert(1); }
+/* dark mode: the Noirly mark is drawn in black; on the dark ground it turns white */
+html[data-mode="dark"] .nav__logo-img { filter: invert(1); }
 /* dark mode: buttons on the lit ground keep the page's action colour, as they do in light mode (one action, one look) */
 html[data-mode="dark"] :is(.frame--cta, .frame--lit, .footer--statement) { --action: var(--p-action); --action-ink: var(--p-action-ink); }
 /* the approach statement in five lines on a desktop, so its last heading line has left the screen before the next section's heading arrives */
 @media (min-width: 1024px) { #approach .mo-wh__text { max-width: 1120px; } }
-/* a phone: the form sits flat on the page, its fields on the page margin */
-@media (max-width: 639px) { #contact-form .form-panel { background: transparent; padding-inline: 0; border: 0; box-shadow: none; width: 100%; justify-self: stretch; align-self: stretch; } }
 /* the hero's window: the stack in four groups of real icons on one panel */
 .hero__window .ly-piece > .hero-stack {
   width: min(100%, 880px); max-width: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));

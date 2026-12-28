@@ -19,7 +19,6 @@ export interface Profile {
   role: string;
   badge: string;
   title: string;
-  titleAccent: string;
   description: string;
   heroStats: HeroStat[];
   techChips: string[];
@@ -28,9 +27,7 @@ export interface Profile {
   aboutPoints: string[];
   heroHighlights: string[];
   experienceSubtitle: string;
-  secondaryCta: string;
   stackSubtitle: string;
-  servicesSubtitle: string;
   workSubtitle: string;
   ctaTitle: string;
   ctaSubtitle: string;
@@ -42,10 +39,9 @@ export const profile: Profile = {
   name: "Aneesh Pissay",
   role: "Full Stack Developer",
   badge: "Full stack developer · 5+ years",
-  title: "Building scalable",
-  titleAccent: "web and mobile products",
+  title: "Full stack web and mobile developer",
   description:
-    "Full stack software design and delivery — responsive interfaces, mobile apps, APIs, databases, and production deployments.",
+    "I build web and mobile products with TypeScript, Next.js, React Native, Node.js and AWS. Now learning AI engineering, with a focus on retrieval-augmented generation (RAG).",
   heroStats: [
     { value: "5+", label: "Years experience" },
     { value: "Full Stack", label: "Web + Mobile" },
@@ -66,13 +62,10 @@ export const profile: Profile = {
     "Node.js backends, MongoDB, AWS, and Docker",
   ],
   experienceSubtitle: "Production web and mobile systems, most recent first",
-  secondaryCta: "Get in touch",
   stackSubtitle: "Technologies used for full stack web and mobile engineering",
-  servicesSubtitle: "Areas of technical focus",
   workSubtitle: "Selected projects that showcase an approach to design and engineering",
   ctaTitle: "Let's connect",
-  ctaSubtitle:
-    "Open to full stack developer opportunities and interesting technical collaborations.",
+  ctaSubtitle: "Open to full stack and AI application roles.",
   contact: {
     email: { label: "aneeshpissay330@gmail.com", href: "mailto:aneeshpissay330@gmail.com" },
     linkedin: {

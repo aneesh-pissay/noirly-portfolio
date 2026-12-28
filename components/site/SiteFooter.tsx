@@ -2,13 +2,6 @@ import type { Profile } from "@/data/profile";
 import type { Project } from "@/data/projects";
 import { SHOW_PROJECTS } from "@/lib/site";
 
-const Arrow = () => (
-  <svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
-    <path className="m-arrow__stem" d="M1 6h8" />
-    <path className="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
-  </svg>
-);
-
 /** footer.closing as footer-statement: the close-type close (row 1), then the directory (row 2). */
 export function SiteFooter({ profile, projects }: { profile: Profile; projects: Project[] }) {
   const { contact } = profile;
@@ -20,10 +13,6 @@ export function SiteFooter({ profile, projects }: { profile: Profile; projects: 
             <h2 id="close-h">{profile.ctaTitle}</h2>
             <p>{profile.ctaSubtitle}</p>
           </div>
-          <a className="btn btn--primary" href="/#contact-form">
-            Get in touch
-            <Arrow />
-          </a>
         </div>
         <div className="closing__links">
           <div className="grid">
@@ -66,12 +55,13 @@ export function SiteFooter({ profile, projects }: { profile: Profile; projects: 
                 <li><a href={contact.linkedin.href} rel="noopener noreferrer">LinkedIn</a></li>
                 <li><a href={contact.github.href} rel="noopener noreferrer">GitHub</a></li>
                 <li><a href={contact.email.href}>Email</a></li>
+                <li><a href="/projects/noirly-messenger/privacy-policy">Noirly Messenger privacy policy</a></li>
               </ul>
             </div>
           </div>
           <div className="footer__legal">
             <span>
-              &copy; 2026 {profile.name} &nbsp; <a href="/projects/noirly-messenger/privacy-policy">Noirly Messenger privacy policy</a>
+              &copy; 2026 {profile.name}
             </span>
             <span>Product names and logos are trademarks of their owners</span>
           </div>

@@ -16,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const { profile } = await getPortfolioContent();
   const title = `${profile.name}: full stack web and mobile developer`;
   const description =
-    "Full stack developer with 5+ years in production: web apps, mobile apps, APIs, databases and release pipelines, built end to end.";
+    "Full stack web and mobile developer with 5+ years in production, working with TypeScript, Next.js, React Native, Node.js and AWS. Now learning AI engineering and RAG.";
 
   return {
     metadataBase: new URL("https://www.aneesh-pissay.in"),
@@ -117,6 +117,8 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
               "document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)",
           }}
         />
+        {/* Blocking on purpose: it sets the ground before the first paint. */}
+        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
         <script nonce={nonce} src="/assets/backgrounds/backgrounds.js" />
         <link rel="modulepreload" href="/assets/moments/moments.js" />
         <link rel="modulepreload" href="/assets/moments/lib.js" />
@@ -133,15 +135,12 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
           deal: hero centred, nav nav-centre (nav-cards dealt; no photographs, so dealt again), close close-type,
           footer footer-statement, rhythm dark-band, buttons pill, mark wordmark (the client's own logo replaces it),
           ground sage, palette stone-blueprint, type epilogue, radius sharp
-          effect: grain-gradient in the hero window (the code editor on this site's contact endpoint)
+          effect: grain-gradient in the hero window (the stack in four groups)
           moments: word-highlight in #approach
         */}
         <SiteHeader profile={profile} projects={projects} />
         <main id="top">{children}</main>
         <SiteFooter profile={profile} projects={projects} />
-        <nav className="actionbar" aria-label="Quick actions">
-          <a className="btn btn--primary" href="/#contact-form">Get in touch</a>
-        </nav>
       </body>
     </html>
   );

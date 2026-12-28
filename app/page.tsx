@@ -1,6 +1,5 @@
 import { KitScripts } from "@/components/site/KitScripts";
 import { getPortfolioContent } from "@/lib/content/server";
-import { BUDGETS, LIMITS, PROJECT_TYPES } from "@/lib/contact/form";
 
 /*
   Plan (tasteskill 2.5.1), one line per section at 1440x900. The projects are hidden (lib/site.ts):
@@ -8,10 +7,12 @@ import { BUDGETS, LIMITS, PROJECT_TYPES } from "@/lib/contact/form";
   approach    the engineering approach as one statement, word-highlight (the dealt moment)     type    1
   experience  Cloudsight Nexus on the dark band: the role left, what was done right                 text    1
   stack       two group cards: a file build, a React tree                                     ui      1
-  delivery    two group cards: this site's contact route, a release run                      ui      1
-  message     the contact form beside the ways to reach him                                    form    1
+  delivery    two group cards: this site's logo route, a release run                         ui      1
   closing     close-type and the directory on the lit ground                                           1
 */
+
+/** Set at build time by next.config.ts: the resume button shows only when public/resume.pdf exists. */
+const HAS_RESUME = process.env.HAS_RESUME === "1";
 
 type Tech = { label: string; icon: string };
 type Group = { id: string; name: string; tech: Tech[]; alt: string };
@@ -46,7 +47,7 @@ const GROUPS: Group[] = [
       { label: "Node.js", icon: "nodejs" },
       { label: "MongoDB", icon: "mongodb" },
     ],
-    alt: "A code editor open on this site's contact endpoint, a Node.js route that validates the form and returns each error to its field",
+    alt: "A code editor open on this site's logo endpoint, a Node.js route that checks the address and returns the SVG",
   },
   {
     id: "delivery",
@@ -75,13 +76,6 @@ const FRONTEND_TREE = {
     ],
   },
 };
-
-const Arrow = () => (
-  <svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
-    <path className="m-arrow__stem" d="M1 6h8" />
-    <path className="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
-  </svg>
-);
 
 /** One group of the stack: its picture on a panel, then its name and its technologies. */
 function GroupCard({ g }: { g: Group }) {
@@ -118,21 +112,21 @@ function GroupCard({ g }: { g: Group }) {
               <div className="ui ui-panel ui-code" data-ui="code">
                 <div className="ui-code__tabs">
                   <span className="ui-code__tab is-on"><i className="ui-code__lang">TS</i>route.ts</span>
-                  <span className="ui-code__tab"><i className="ui-code__lang">TS</i>contact.ts</span>
+                  <span className="ui-code__tab"><i className="ui-code__lang">TS</i>project-logo-url.ts</span>
                   <span className="ui-spacer"></span>
                   <span className="ui-chip ui-chip--plain ui-code__chip" data-code-chip>200 OK</span>
                 </div>
                 <pre className="ui-code__pre"><code>
-                  <span className="ui-code__ln" data-n="7"><span className="k">export async function</span> <span className="f">POST</span>(request) {"{"}</span>{"\n"}
-                  <span className="ui-code__ln" data-n="8">  <span className="k">const</span> form = <span className="k">await</span> request.<span className="f">formData</span>();</span>{"\n"}
-                  <span className="ui-code__ln is-mark" data-n="9" data-note="The same checks as the server action.">  <span className="k">const</span> result = <span className="k">await</span> <span className="f">submitContact</span>(form);</span>{"\n"}
-                  <span className="ui-code__ln" data-n="10">  <span className="k">if</span> (result.status === <span className="n">&quot;success&quot;</span>)</span>{"\n"}
-                  <span className="ui-code__ln" data-n="11">    <span className="k">return</span> Response.<span className="f">json</span>(result);</span>{"\n"}
-                  <span className="ui-code__ln" data-n="12">  <span className="c">{"// field errors 400, rate limit 429"}</span></span>{"\n"}
-                  <span className="ui-code__ln" data-n="13" data-note="Each error goes back to its own field.">  <span className="k">return</span> Response.<span className="f">json</span>(result, {"{"} status {"}"});</span>{"\n"}
+                  <span className="ui-code__ln" data-n="7"><span className="k">export async function</span> <span className="f">GET</span>(request) {"{"}</span>{"\n"}
+                  <span className="ui-code__ln" data-n="8">  <span className="k">const</span> url = <span className="f">resolveProjectLogoUrl</span>(src, origin);</span>{"\n"}
+                  <span className="ui-code__ln is-mark" data-n="9" data-note="Only logos from known hosts are fetched.">  <span className="k">if</span> (!<span className="f">isAllowedProjectLogoUrl</span>(url, origin))</span>{"\n"}
+                  <span className="ui-code__ln" data-n="10">    <span className="k">return new</span> <span className="f">Response</span>(<span className="n">&quot;URL not allowed&quot;</span>, {"{"} status {"}"});</span>{"\n"}
+                  <span className="ui-code__ln" data-n="11">  <span className="k">const</span> logo = <span className="k">await</span> <span className="f">fetch</span>(url);</span>{"\n"}
+                  <span className="ui-code__ln" data-n="12">  <span className="c">{"// not an SVG: 415"}</span></span>{"\n"}
+                  <span className="ui-code__ln" data-n="13" data-note="Browsers keep the logo for an hour.">  <span className="k">return new</span> <span className="f">Response</span>(<span className="k">await</span> logo.<span className="f">text</span>(), {"{"} headers {"}"});</span>{"\n"}
                   <span className="ui-code__ln" data-n="14">{"}"}</span>
                 </code></pre>
-                <div className="ui-code__hint" data-code-hint><span className="ui-dot"></span><span data-code-text>Validation, honeypot and rate limit run before the mail goes out.</span></div>
+                <div className="ui-code__hint" data-code-hint><span className="ui-dot"></span><span data-code-text>The address is checked before anything is fetched.</span></div>
               </div>
             )}
             {g.id === "delivery" && (
@@ -147,7 +141,7 @@ function GroupCard({ g }: { g: Group }) {
                 </div>
                 <div className="ui-pipe__commit">
                   <span className="ui-avatar" data-tone="4">AP</span>
-                  <span className="ui-pipe__msg">Rate-limit the contact form</span>
+                  <span className="ui-pipe__msg">Add the project logo route</span>
                   <code className="ui-pipe__sha">7c2e0b4</code>
                   <button className="ui-btn ui-btn--ghost ui-btn--sm ui-pipe__btn" type="button" tabIndex={-1} data-pipe-btn data-done="Re-run">Cancel</button>
                 </div>
@@ -187,8 +181,6 @@ function GroupCard({ g }: { g: Group }) {
 export default async function Home() {
   const { profile, experience } = await getPortfolioContent();
   const job = experience[0];
-  const renderedAt = String(Date.now());
-
 
   return (
     <>
@@ -200,11 +192,11 @@ export default async function Home() {
                 <span>{profile.name}</span>
                 <span className="muted">5+ years in production</span>
               </p>
-              <h1 id="hero-h">Full stack web and mobile developer</h1>
+              <h1 id="hero-h">{profile.title}</h1>
               <p className="hero__lead">{profile.description}</p>
               <div className="btn-row">
-                <a className="btn btn--primary" href="#contact-form">Get in touch<Arrow /></a>
                 <a className="btn btn--secondary" href="#experience">See the experience</a>
+                {HAS_RESUME && <a className="btn btn--secondary" href="/resume.pdf" download>Download resume</a>}
               </div>
             </div>
             <div
@@ -294,72 +286,6 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="section" id="contact-form" aria-labelledby="message-h">
-        <div className="wrap">
-          <div className="grid fill">
-            <div className="span-5 stack-6">
-              <h2 id="message-h">Contact</h2>
-              <p className="t-lead">
-                Tell me about the product, the role or the project. {profile.ctaSubtitle}
-              </p>
-              <ul className="contact-links">
-                <li><a className="link" href={profile.contact.email.href}><img loading="lazy" className="ic ic-24 ic-land" src="/assets/icons/gmail.svg" alt="" width={24} height={19} />{profile.contact.email.label}</a></li>
-                <li><a className="link" href={profile.contact.linkedin.href} rel="noopener noreferrer"><img loading="lazy" className="ic ic-24" src="/assets/icons/linkedin.svg" alt="" width={24} height={24} />LinkedIn</a></li>
-                <li><a className="link" href={profile.contact.github.href} rel="noopener noreferrer"><img loading="lazy" className="ic ic-24" src="/assets/icons/github.svg" alt="" width={24} height={24} />GitHub</a></li>
-              </ul>
-            </div>
-            <div className="form-panel span-6 start-7">
-              <form
-                className="form"
-                action="/api/contact"
-                method="post"
-                data-endpoint="/api/contact"
-                data-sent="Your message is on its way. I reply to the email you gave."
-                data-failed="Not sent. Your words are still here: try again, or email me directly."
-                noValidate
-              >
-                  <div className="field">
-                    <label htmlFor="f-name">Name</label>
-                    <input id="f-name" name="name" type="text" autoComplete="name" required maxLength={LIMITS.name} aria-describedby="f-name-err" />
-                    <p className="field__error" id="f-name-err" hidden>Write the name I should reply to.</p>
-                  </div>
-                  <div className="field">
-                    <label htmlFor="f-email">Email</label>
-                    <input id="f-email" name="email" type="email" autoComplete="email" inputMode="email" required maxLength={LIMITS.email} aria-describedby="f-email-err" />
-                    <p className="field__error" id="f-email-err" hidden>Write an email address with an @, like name@example.com.</p>
-                  </div>
-                  <div className="field">
-                    <label htmlFor="f-type">What you need</label>
-                    <select id="f-type" name="projectType" required defaultValue="" aria-describedby="f-type-err">
-                      <option value="" disabled>Choose one</option>
-                      {PROJECT_TYPES.map((t) => <option key={t} value={t}>{t}</option>)}
-                    </select>
-                    <p className="field__error" id="f-type-err" hidden>Choose what you need help with.</p>
-                  </div>
-                  <div className="field">
-                    <label htmlFor="f-budget">Budget (optional)</label>
-                    <select id="f-budget" name="budget" defaultValue="">
-                      <option value="">Not given</option>
-                      {BUDGETS.map((b) => <option key={b} value={b}>{b}</option>)}
-                    </select>
-                  </div>
-                <div className="field field--full">
-                  <label htmlFor="f-message">Message</label>
-                  <textarea id="f-message" name="message" rows={4} required minLength={LIMITS.messageMin} maxLength={LIMITS.message} aria-describedby="f-message-err"></textarea>
-                  <p className="field__error" id="f-message-err" hidden>Write at least {LIMITS.messageMin} characters about what you need.</p>
-                </div>
-                <div className="field--full" hidden>
-                  <label htmlFor="f-website">Website</label>
-                  <input id="f-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
-                </div>
-                <input type="hidden" name="startedAt" value={renderedAt} />
-                <div className="btn-row"><button className="btn btn--primary" type="submit">Get in touch</button></div>
-                <p className="form__status" role="status" data-form-status></p>
-              </form>
-            </div>
-          </div>
-        </div>
-      </section>
       <KitScripts />
     </>
   );

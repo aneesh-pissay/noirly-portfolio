@@ -8,9 +8,6 @@ import { defineConfig, devices } from "@playwright/test";
  *   npm run test:e2e              build, serve on :3100, run everything
  *   E2E_BASE_URL=http://localhost:3000 npm run test:e2e
  *                                 test a server you already have running
- *
- * The contact form is submitted for real, with CONTACT_EMAIL_DRY_RUN=1 so the
- * action runs end to end without sending mail.
  */
 const PORT = 3100;
 const externalBaseURL = process.env.E2E_BASE_URL;
@@ -25,6 +22,8 @@ export default defineConfig({
     baseURL: externalBaseURL ?? `http://localhost:${PORT}`,
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
+    // The hero's shader is drawn on the CPU in a headless browser; at rest it leaves room to run in parallel.
+    contextOptions: { reducedMotion: "reduce" },
   },
   projects: [
     {
@@ -39,14 +38,13 @@ export default defineConfig({
   webServer: externalBaseURL
     ? undefined
     : {
-        command: "npm run build && node .next/standalone/server.js",
+        command: "npm run build && npx next start",
         url: `http://localhost:${PORT}`,
         timeout: 5 * 60 * 1000,
         reuseExistingServer: !process.env.CI,
         env: {
           PORT: String(PORT),
           HOSTNAME: "localhost",
-          CONTACT_EMAIL_DRY_RUN: "1",
         },
       },
 });
