@@ -113,6 +113,8 @@ html[data-mode="dark"] #experience .frame--lit .ui { --fx-bg: var(--ground-surfa
 #approach .t-label { margin-bottom: var(--s-6, 32px); }
 /* headings get the same air as the sections' h2s: the hero headline and the closing heading */
 .hero--centred .hero__c > h1 + .hero__lead { margin-top: var(--s-4, 24px); }
+/* the headline runs wider than the kit's 16ch from a tablet up, so it stays on two lines and the window keeps its height */
+@media (min-width: 768px) { .hero--centred .hero__c { max-width: 1080px; } .hero--centred h1 { max-width: none; } }
 .closing__cta.close--type .section-head > h2 + p { margin-top: var(--s-4, 24px); }
 /* the closing button sits at its own size beside the words, its arrow next to the label */
 @media (min-width: 640px) {
@@ -188,11 +190,13 @@ html[data-mode="dark"] :is(.frame--cta, .frame--lit, .footer--statement) { --act
   .hero-stack__group { padding-inline: 16px; }
   .hero-stack__list li { font-size: 15px; gap: 8px; }
 }
-@media (max-width: 639px) {
+@media (max-width: 767px) {
   .hero__window .ly-piece > .hero-stack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  /* the window shows little more than the first row on a phone, so the AI group comes first there */
+  /* the window shows little more than the first row here, so the AI group comes first */
   .hero-stack__group[data-group="ai"] { order: -1; }
-  .hero-stack__group { padding: 16px 14px 18px; gap: 12px; }
+}
+@media (max-width: 639px) {
+  .hero-stack__group { padding: 16px 12px 18px; gap: 12px; }
   .hero-stack__list { gap: 10px; }
   .hero-stack__list li { font-size: 14px; gap: 8px; }
   .hero-stack__list .ic { width: 24px; height: 24px; }
