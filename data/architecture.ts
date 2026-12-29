@@ -1,4 +1,4 @@
-export type ArchIconKey = "Monitor" | "Server" | "Database" | "Cloud";
+export type ArchIconKey = "Monitor" | "Sparkles" | "Server" | "Database" | "Cloud";
 
 export interface ArchLayer {
   id: string;
@@ -16,21 +16,27 @@ export const archLayers: ArchLayer[] = [
     tech: ["React", "Next.js", "React Native"],
   },
   {
+    id: "ai",
+    label: "AI Layer",
+    iconKey: "Sparkles",
+    tech: ["Claude API", "Vercel AI SDK", "RAG", "MCP"],
+  },
+  {
     id: "api",
     label: "API Layer",
     iconKey: "Server",
-    tech: ["Node.js", "Express.js", "REST APIs"],
+    tech: ["Node.js", "Express.js", "REST APIs", "OAuth 2.0 / OIDC"],
   },
   {
     id: "db",
     label: "Data Layer",
     iconKey: "Database",
-    tech: ["MongoDB", "Firebase"],
+    tech: ["MongoDB", "Vector Search", "Firebase"],
   },
   {
     id: "deploy",
     label: "Deployment",
     iconKey: "Cloud",
-    tech: ["AWS", "Docker", "CI/CD"],
+    tech: ["AWS", "Amazon Bedrock", "Docker", "CI/CD"],
   },
 ];

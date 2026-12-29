@@ -3,11 +3,12 @@ import { getPortfolioContent } from "@/lib/content/server";
 
 /*
   Plan (tasteskill 2.5.1), one line per section at 1440x900. The projects are hidden (lib/site.ts):
-  hero        the stack in four groups of real icons, on the lit frame; the effect grain-gradient behind it   icons   1
+  hero        the stack in five groups of real icons, on the lit frame; the effect grain-gradient behind it   icons   1
   approach    the engineering approach as one statement, word-highlight (the dealt moment)     type    1
   experience  Cloudsight Nexus on the dark band: the role left, what was done right                 text    1
   stack       two group cards: a file build, a React tree                                     ui      1
   delivery    two group cards: this site's logo route, a release run                         ui      1
+  ai          two group cards: a tree each, the AI features and what they run on              ui      1
   closing     close-type and the directory on the lit ground                                           1
 */
 
@@ -17,7 +18,7 @@ const HAS_RESUME = process.env.HAS_RESUME === "1";
 type Tech = { label: string; icon: string };
 type Group = { id: string; name: string; tech: Tech[]; alt: string };
 
-/** The stack in four groups; each icon is the technology's own mark (public/assets/icons). React Native's mark is React's. */
+/** The web, mobile, backend and delivery groups; each icon is the technology's own mark (public/assets/icons). React Native's mark is React's. */
 const GROUPS: Group[] = [
   {
     id: "languages",
@@ -61,6 +62,35 @@ const GROUPS: Group[] = [
   },
 ];
 
+/** The AI groups. The line icons (ui-*) stand in where a technique has no mark of its own; Bedrock takes the AWS mark. */
+const AI_GROUPS: Group[] = [
+  {
+    id: "ai",
+    name: "AI engineering",
+    tech: [
+      { label: "Vercel AI SDK", icon: "vercel" },
+      { label: "Claude API", icon: "claude" },
+      { label: "RAG", icon: "ui-file-search" },
+      { label: "MCP", icon: "mcp" },
+    ],
+    alt: "The Vercel AI SDK branching into the Claude API for streamed answers, RAG for retrieved context and MCP for tool calls",
+  },
+  {
+    id: "ai-infrastructure",
+    name: "AI infrastructure",
+    tech: [
+      { label: "Amazon Bedrock", icon: "aws" },
+      { label: "MongoDB Vector Search", icon: "mongodb" },
+      { label: "AI Agents", icon: "ui-bot" },
+      { label: "LLM Evals", icon: "ui-list-checks" },
+    ],
+    alt: "AI agents branching into Amazon Bedrock for models, MongoDB Vector Search for context and LLM evals for scored answers",
+  },
+];
+
+/** The hero's five groups: the AI group sits after React, before the backend. */
+const HERO_GROUPS: Group[] = [...GROUPS.slice(0, 2), AI_GROUPS[0], ...GROUPS.slice(2)];
+
 /** One line icon per achievement, in the order data/experience.ts lists them. */
 const XP_ICONS = ["layers", "server", "component", "shield-check", "cloud-upload", "gauge"];
 
@@ -77,13 +107,48 @@ const FRONTEND_TREE = {
   },
 };
 
+const AI_TREE = {
+  layout: "tree",
+  alt: AI_GROUPS[0].alt,
+  root: {
+    label: "Vercel AI SDK",
+    icon: "vercel",
+    children: [
+      { label: "Claude API", icon: "claude", children: [{ label: "Streamed answers", done: true }] },
+      { label: "RAG", icon: "ui:file-search", children: [{ label: "Retrieved context", done: true }] },
+      { label: "MCP", icon: "mcp", children: [{ label: "Tool calls", done: true }] },
+    ],
+  },
+};
+
+const AI_INFRASTRUCTURE_TREE = {
+  layout: "tree",
+  alt: AI_GROUPS[1].alt,
+  root: {
+    label: "AI agents",
+    icon: "ui:bot",
+    children: [
+      { label: "Bedrock", icon: "aws", children: [{ label: "Models", done: true }] },
+      { label: "Vector Search", icon: "mongodb", children: [{ label: "Context", done: true }] },
+      { label: "LLM evals", icon: "ui:list-checks", children: [{ label: "Scored answers", done: true }] },
+    ],
+  },
+};
+
+/** The groups drawn as a diagram; the others draw their own panel in GroupCard. */
+const TREES: Record<string, object> = {
+  frontend: FRONTEND_TREE,
+  ai: AI_TREE,
+  "ai-infrastructure": AI_INFRASTRUCTURE_TREE,
+};
+
 /** One group of the stack: its picture on a panel, then its name and its technologies. */
 function GroupCard({ g }: { g: Group }) {
   return (
     <article className="card card--open span-6" aria-labelledby={`stack-${g.id}`}>
       <div className="panel panel--top" role="img" aria-label={g.alt}>
-        {g.id === "frontend" ? (
-          <div className="dg" data-diagram={JSON.stringify(FRONTEND_TREE)} aria-hidden="true" />
+        {TREES[g.id] ? (
+          <div className="dg" data-diagram={JSON.stringify(TREES[g.id])} aria-hidden="true" />
         ) : (
         <div className="stage stage--fade-b">
           <div className="at-rise fit" style={{ ["--ax" as string]: "max(24px, 50% - 260px)", ["--ay" as string]: "max(32px, 50% - 190px)", ["--fit-max" as string]: "520px" }} aria-hidden="true">
@@ -189,8 +254,7 @@ export default async function Home() {
           <div className="hero-text">
             <div className="hero__c">
               <p className="pill">
-                <span>{profile.name}</span>
-                <span className="muted">5+ years in production</span>
+                <span>{profile.badge}</span>
               </p>
               <h1 id="hero-h">{profile.title}</h1>
               <p className="hero__lead">{profile.description}</p>
@@ -204,12 +268,12 @@ export default async function Home() {
               data-fx="grain-gradient"
               data-fx-seed="7"
               role="img"
-              aria-label={`The stack in four groups: ${GROUPS.map((g) => `${g.name}: ${g.tech.map((t) => t.label).join(", ")}`).join("; ")}`}
+              aria-label={`The stack in five groups: ${HERO_GROUPS.map((g) => `${g.name}: ${g.tech.map((t) => t.label).join(", ")}`).join("; ")}`}
             >
               <div className="ly-piece" aria-hidden="true">
                 <div className="ui ui-panel hero-stack">
-                  {GROUPS.map((g) => (
-                    <div className="hero-stack__group" key={g.id}>
+                  {HERO_GROUPS.map((g) => (
+                    <div className="hero-stack__group" key={g.id} data-group={g.id}>
                       <p className="hero-stack__name">{g.name}</p>
                       <ul className="hero-stack__list">
                         {g.tech.map((t) => (
@@ -232,9 +296,9 @@ export default async function Home() {
         <div className="wrap">
           <p className="t-label">{profile.aboutTitle}</p>
           <p className="mo-wh__text">
-            Across 5+ years in the industry, work has spanned the full stack: schema design, API contracts,
-            component libraries, mobile builds and <strong>release pipelines</strong>. The focus is readable
-            code, sensible scaling and finished product experiences.
+            Across 5+ years in the industry, work has spanned the full stack — schema design, API contracts,
+            component libraries, mobile builds, LLM workflows, and <strong>release pipelines</strong>. The focus
+            is readable code, measurable reliability, and polished product experiences.
           </p>
         </div>
       </section>
@@ -282,6 +346,19 @@ export default async function Home() {
           </div>
           <div className="grid stack-groups">
             {GROUPS.slice(2).map((g) => <GroupCard key={g.id} g={g} />)}
+          </div>
+        </div>
+      </section>
+
+      <section className="section" id="ai" aria-labelledby="ai-h">
+        <div className="wrap">
+          <div className="section-head">
+            <h2 id="ai-h">
+              AI systems. <span className="muted">Retrieval, agents and evals.</span>
+            </h2>
+          </div>
+          <div className="grid stack-groups">
+            {AI_GROUPS.map((g) => <GroupCard key={g.id} g={g} />)}
           </div>
         </div>
       </section>
