@@ -258,7 +258,7 @@ main > :is(section, .section):not(.hero) > .wrap, footer.closing > .wrap { heigh
 main > .hero { height: auto; min-height: 0; padding-block: calc(var(--nav) + clamp(32px, 2vw + 24px, 56px)) var(--sec); }
 main > .hero > .wrap { height: auto; }
 /* two sections on the same ground: one gap between them, not two */
-main > .hero, main > #stack { padding-bottom: 0; }
+main > .hero, main > #stack, main > #delivery { padding-bottom: 0; }
 
 /* hero: the label stands off the headline, and the stack panel sits whole inside its frame, evenly inset */
 .hero--centred .hero__c > .pill { margin-bottom: var(--s-3); }
@@ -266,7 +266,7 @@ main > .hero, main > #stack { padding-bottom: 0; }
   flex: none; min-height: 0; margin-top: var(--s-7); padding: clamp(16px, 3vw, 48px); display: grid; justify-items: center;
   -webkit-mask-image: none; mask-image: none;
 }
-.hero--centred .hero__window > .ly-piece { position: relative; inset: auto; width: 100%; max-width: 880px; transform: none; }
+.hero--centred .hero__window > .ly-piece { position: relative; inset: auto; width: 100%; max-width: 1080px; transform: none; }
 .hero__window .ly-piece > .hero-stack { width: 100%; }
 
 /* experience: the list ends with its last row; stacked, it stands clear of the heading */
@@ -293,7 +293,7 @@ main > .section:not(.hero) > .wrap > .fill { flex: none; }
    share one height, and their names and technologies line up (subgrid) */
 .grid.stack-groups { row-gap: 0; }
 .stack-groups > .card.card--open { display: grid; grid-row: span 3; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; row-gap: 0; align-self: stretch; align-content: start; }
-#stack .stack-groups .card > .panel, #delivery .stack-groups .card > .panel { height: auto; aspect-ratio: auto; min-width: 0; min-height: clamp(280px, 12vw + 220px, 400px); display: grid; grid-template-columns: minmax(0, 1fr); }
+#stack .stack-groups .card > .panel, #delivery .stack-groups .card > .panel, #ai .stack-groups .card > .panel { height: auto; aspect-ratio: auto; min-width: 0; min-height: clamp(280px, 12vw + 220px, 400px); display: grid; grid-template-columns: minmax(0, 1fr); }
 .stack-groups .panel > .stage { position: relative; inset: auto; height: auto; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; padding: clamp(16px, 3vw, 40px); -webkit-mask-image: none; mask-image: none; }
 .stack-groups .panel > .stage > .at-rise { position: static; width: 100%; max-width: 520px; margin-inline: auto; transform: none; }
 .stack-groups .panel > .stage::after { display: none; }
@@ -307,7 +307,14 @@ main > .section:not(.hero) > .wrap > .fill { flex: none; }
   .nav.is-open .nav__links { padding-block: 0 var(--s-3); }
   .nav.is-open .nav__link { height: 44px; }
 }
-/* the kit adds 44px (inline, hence !important) under the hero's panel for its pause button. From 1180 the button fits
+/* the kit adds 44px (inline, hence !important) under the hero's panel for its pause button. From 1340 the button fits
    beside the panel, so the inset stays even; narrower, the same room goes above the panel too */
-@media (min-width: 1180px) { .hero--centred .hero__window[data-ui-pause-room] { padding-bottom: clamp(16px, 3vw, 48px) !important; } }
-@media (min-width: 640px) and (max-width: 1179px) { .hero--centred .hero__window[data-ui-pause-room] { padding-block: 52px !important; } }
+@media (min-width: 1340px) { .hero--centred .hero__window[data-ui-pause-room] { padding-bottom: clamp(16px, 3vw, 48px) !important; } }
+@media (min-width: 640px) and (max-width: 1339px) { .hero--centred .hero__window[data-ui-pause-room] { padding-block: 52px !important; } }
+/* the footer's name and role wrap on a phone instead of pushing the page sideways */
+footer .nav__logo { flex: 0 1 auto; max-width: 100%; white-space: normal; line-height: 1.25; }
+/* a technology list beside a longer one stays at the top, under its name */
+.stack-groups .tech-list { align-content: start; }
+/* the AI diagrams are wider and taller than the React one: keep them clear of the panel's edges */
+#ai .stack-groups .panel .dg { inset: 0 24px; width: calc(100% - 48px); }
+@media (max-width: 1279px) { #ai .stack-groups .card > .panel { min-height: 340px; } }
