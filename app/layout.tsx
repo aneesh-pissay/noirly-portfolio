@@ -14,9 +14,9 @@ export const viewport: Viewport = {
 
 export async function generateMetadata(): Promise<Metadata> {
   const { profile } = await getPortfolioContent();
-  const title = `${profile.name}: full stack web and mobile developer`;
+  const title = `${profile.name} — ${profile.role} | Noirly Portfolio`;
   const description =
-    "Full stack web and mobile developer with 5+ years in production, working with TypeScript, Next.js, React Native, Node.js and AWS. Now learning AI engineering and RAG.";
+    "Full Stack & AI Engineer with 5+ years building scalable web, mobile, and AI-powered applications with React, Next.js, TypeScript, Node.js, MongoDB, AWS, RAG, and MCP.";
 
   return {
     metadataBase: new URL("https://www.aneesh-pissay.in"),
@@ -131,11 +131,11 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       </head>
       <body>
         {/*
-          type: software (a full stack developer; the projects are hidden, lib/site.ts)
+          type: software (a full stack and AI engineer; the projects are hidden, lib/site.ts)
           deal: hero centred, nav nav-centre (nav-cards dealt; no photographs, so dealt again), close close-type,
           footer footer-statement, rhythm dark-band, buttons pill, mark wordmark (the client's own logo replaces it),
           ground sage, palette stone-blueprint, type epilogue, radius sharp
-          effect: grain-gradient in the hero window (the stack in four groups)
+          effect: grain-gradient in the hero window (the stack in five groups)
           moments: word-highlight in #approach
         */}
         <SiteHeader profile={profile} projects={projects} />
