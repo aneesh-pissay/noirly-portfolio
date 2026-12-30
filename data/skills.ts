@@ -1,4 +1,4 @@
-export type SkillIconKey = "Globe" | "Smartphone" | "Server" | "Cloud";
+export type SkillIconKey = "Globe" | "Smartphone" | "Server" | "Cloud" | "Sparkles" | "Bot";
 
 export interface SkillCard {
   iconKey: SkillIconKey;
@@ -23,13 +23,25 @@ export const skillCards: SkillCard[] = [
   {
     iconKey: "Server",
     title: "Backend",
-    tags: ["Node.js", "Express", "MongoDB", "REST APIs"],
+    tags: ["Node.js", "Express", "REST APIs", "OAuth 2.0 / OIDC"],
     color: "var(--text)",
   },
   {
     iconKey: "Cloud",
     title: "DevOps",
     tags: ["AWS", "Docker", "CI/CD", "GitHub Actions"],
+    color: "var(--text)",
+  },
+  {
+    iconKey: "Sparkles",
+    title: "AI Engineering",
+    tags: ["Vercel AI SDK", "Claude API", "RAG", "MCP"],
+    color: "var(--text)",
+  },
+  {
+    iconKey: "Bot",
+    title: "AI Infrastructure",
+    tags: ["Amazon Bedrock", "MongoDB Vector Search", "AI Agents", "LLM Evals"],
     color: "var(--text)",
   },
 ];

@@ -1,7 +1,7 @@
 {
   "name": "Noirly Portfolio",
   "short_name": "Noirly",
-  "description": "Full stack portfolio — web and mobile engineering.",
+  "description": "Full stack and AI portfolio — web, mobile, and AI engineering.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0a0a0a",

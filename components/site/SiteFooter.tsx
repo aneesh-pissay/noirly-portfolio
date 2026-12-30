@@ -19,10 +19,10 @@ export function SiteFooter({ profile, projects }: { profile: Profile; projects: 
             <div className={SHOW_PROJECTS ? "span-4 stack-4" : "span-6 stack-4"}>
               <a className="nav__logo" href="/#top">
                 <img loading="lazy" className="nav__logo-img" src="/logo.svg" alt="" width={28} height={28} />
-                {profile.name}
+                {profile.name} — {profile.role}
               </a>
               <p className="footer__lede">
-                {profile.role} building web and mobile products{SHOW_PROJECTS ? ", Noirly suite included" : ""}.
+                Selected work across web, mobile, AI systems, and the Noirly product family.
               </p>
             </div>
             {SHOW_PROJECTS && <div className="span-2 footer__col">

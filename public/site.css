@@ -113,6 +113,8 @@ html[data-mode="dark"] #experience .frame--lit .ui { --fx-bg: var(--ground-surfa
 #approach .t-label { margin-bottom: var(--s-6, 32px); }
 /* headings get the same air as the sections' h2s: the hero headline and the closing heading */
 .hero--centred .hero__c > h1 + .hero__lead { margin-top: var(--s-4, 24px); }
+/* the headline runs wider than the kit's 16ch from a tablet up, so it stays on two lines and the window keeps its height */
+@media (min-width: 768px) { .hero--centred .hero__c { max-width: 1080px; } .hero--centred h1 { max-width: none; } }
 .closing__cta.close--type .section-head > h2 + p { margin-top: var(--s-4, 24px); }
 /* the closing button sits at its own size beside the words, its arrow next to the label */
 @media (min-width: 640px) {
@@ -170,22 +172,31 @@ html[data-mode="dark"] :is(.frame--cta, .frame--lit, .footer--statement) { --act
 @media (min-width: 1024px) { #approach .mo-wh__text { max-width: 1120px; } }
 /* the hero's window: the stack in four groups of real icons on one panel */
 .hero__window .ly-piece > .hero-stack {
-  width: min(100%, 880px); max-width: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: 100%; max-width: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 0; padding: 0; overflow: hidden;
 }
-.hero-stack__group { padding: 24px 24px 28px; display: grid; gap: 18px; align-content: start; }
-.hero-stack__group + .hero-stack__group { border-left: 1px solid var(--u-line, var(--line)); }
+@media (min-width: 1024px) { .hero--centred .hero__window > .ly-piece { width: min(1080px, calc(100% - 2 * var(--s-6))); } }
+/* each group draws its own left and top line, pulled 1px out, so the outer ones fall outside the panel at any column count */
+.hero-stack__group { padding: 24px 24px 28px; margin: -1px 0 0 -1px; border: solid var(--u-line, var(--line)); border-width: 1px 0 0 1px; display: grid; gap: 18px; align-content: start; }
 .hero-stack__name { font-size: 14px; color: var(--u-muted, var(--muted)); }
 .hero-stack__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
 .hero-stack__list li { display: flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 500; color: var(--u-ink, var(--ink)); }
 .hero-stack__list .ic { width: 32px; height: 32px; object-fit: contain; flex: none; }
 @media (max-width: 1023px) {
+  .hero__window .ly-piece > .hero-stack { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hero-stack__group:last-child { grid-column: span 2; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .hero-stack__group { padding-inline: 16px; }
+  .hero-stack__list li { font-size: 15px; gap: 8px; }
+}
+@media (max-width: 767px) {
   .hero__window .ly-piece > .hero-stack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hero-stack__group:nth-child(3) { border-left: 0; }
-  .hero-stack__group:nth-child(n + 3) { border-top: 1px solid var(--u-line, var(--line)); }
+  /* the window shows little more than the first row here, so the AI group comes first */
+  .hero-stack__group[data-group="ai"] { order: -1; }
 }
 @media (max-width: 639px) {
-  .hero-stack__group { padding: 16px 14px 18px; gap: 12px; }
+  .hero-stack__group { padding: 16px 12px 18px; gap: 12px; }
   .hero-stack__list { gap: 10px; }
   .hero-stack__list li { font-size: 14px; gap: 8px; }
   .hero-stack__list .ic { width: 24px; height: 24px; }
@@ -223,7 +234,7 @@ html[data-mode="dark"] :is(.frame--cta, .frame--lit, .footer--statement) { --act
 /* desktop: the first screen holds the heading and two cards, the second only cards, so its panels run taller */
 @media (min-width: 1024px) {
   #stack .stack-groups .panel { --p-h: 400px; }
-  #delivery .stack-groups .panel { --p-h: 440px; }
+  #delivery .stack-groups .panel, #ai .stack-groups .panel { --p-h: 440px; }
 }
 /* dark mode: the stack panels' ground a mid sage, light enough that the dark cards on it stand off it */
 html[data-mode="dark"] .stack-groups .panel { --ground-bg: #8fa087; --ground-surface: #9cad94; --ground-ink: #101410; --ground-muted: #263024; }
@@ -232,8 +243,8 @@ html[data-mode="dark"] .stack-groups .panel { --ground-bg: #8fa087; --ground-sur
 /* the closing line starts at the top of the footer, as every section's heading does */
 @media (min-width: 640px) { footer .closing__cta.close--type { align-self: start; } }
 @media (max-width: 639px) { #stack .stack-groups .card:first-child .panel { --p-h: 330px; } #delivery .stack-groups .card:last-child .panel { --p-h: 320px; } }
-/* a phone: the two stack sections run to exactly two screens, so the next heading never peeks in */
-@media (max-width: 639px) { #stack, #delivery { --hm: 2; } }
+/* a phone: the three stack sections run to exactly two screens, so the next heading never peeks in */
+@media (max-width: 639px) { #stack, #delivery, #ai { --hm: 2; } }
 /* a desktop: the experience rows a little roomier, so the list runs down its screen */
 @media (min-width: 1024px) { .xp-list > li { padding-block: 30px; } }
 

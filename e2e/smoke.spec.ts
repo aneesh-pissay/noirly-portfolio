@@ -10,11 +10,14 @@ test("home renders every section without page errors", async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test("the hero introduces a developer", async ({ page }) => {
+test("the hero introduces a full stack and AI engineer", async ({ page }) => {
   await gotoHome(page);
   const hero = page.locator(".hero");
-  await expect(hero.getByRole("heading", { level: 1 })).toHaveText("Full stack web and mobile developer");
-  await expect(hero.getByText("Now learning AI engineering")).toBeVisible();
+  await expect(hero.getByRole("heading", { level: 1 })).toHaveText(
+    "Building scalable web, mobile, and AI-powered products",
+  );
+  await expect(hero.getByText("Full Stack & AI Engineer · 5+ years")).toBeVisible();
+  await expect(hero.getByText("RAG pipelines, agent workflows")).toBeVisible();
   await expect(hero.getByRole("link", { name: "See the experience" })).toBeVisible();
 });
 

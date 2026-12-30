@@ -1,7 +1,7 @@
 import { expect, type Page } from "@playwright/test";
 
 /** The home page's sections, in order. `contact` is the footer. */
-export const SECTIONS = ["approach", "experience", "stack", "delivery", "contact"] as const;
+export const SECTIONS = ["approach", "experience", "stack", "delivery", "ai", "contact"] as const;
 
 export function isMobile(page: Page): boolean {
   return (page.viewportSize()?.width ?? 1440) < 1024;
