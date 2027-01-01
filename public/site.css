@@ -164,19 +164,11 @@ html[data-mode="dark"] :is(.frame--cta, .frame--lit, .footer--statement) { --act
 /* the closing line starts at the top of the footer, as every section's heading does */
 @media (min-width: 640px) { footer .closing__cta.close--type { align-self: start; } }
 
-/* experience: a case study a row, its title beside its four facts; stacked from a tablet down */
-.cases { display: grid; }
-.case { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--s-5) var(--gutter); padding-block: var(--s-7); border-top: 1px solid var(--line-strong); }
-.case:last-child { padding-bottom: 0; }
-.case > h3 { max-width: 14ch; }
-.case__facts { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-6) var(--s-7); }
-.case__facts > div { display: grid; gap: var(--s-2); align-content: start; }
-.case__facts dt { font-size: var(--t-small); color: var(--muted); }
-.case__facts dd { margin: 0; display: grid; gap: var(--s-3); font-size: var(--t-body); line-height: 1.6; max-width: 46ch; }
-/* a fact still to be written: marked, so it can't be taken for finished text */
-.todo { justify-self: start; padding: var(--s-2) var(--s-3); border: 1px dashed currentColor; border-radius: var(--r-md); }
-@media (max-width: 1023px) { .case { grid-template-columns: minmax(0, 1fr); } .case > h3 { max-width: none; } }
-@media (max-width: 639px) { .case__facts { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); } .case { padding-block: var(--s-6); } }
+/* experience: three short blocks side by side, stacked from a tablet down */
+.areas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-7) var(--s-6); }
+.area { display: grid; gap: var(--s-4); align-content: start; padding-top: var(--s-5); border-top: 1px solid var(--line-strong); }
+.area > p { max-width: 52ch; line-height: 1.6; }
+@media (max-width: 1023px) { .areas { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); } }
 
 /* currently building: two screenshots side by side, the name and its label under each */
 .builds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-7) var(--s-5); }

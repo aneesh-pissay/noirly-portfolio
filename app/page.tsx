@@ -8,19 +8,15 @@ import { SHOW_PROJECTS } from "@/lib/site";
   The home page, for job applications. One section each, in this order:
   hero        who I am in the first person, the resume and the email
   work        Projects, only while SHOW_PROJECTS is on (lib/site.ts)
-  experience  Cloudsight Nexus as three case studies, on the dark band (data/experience.ts)
+  experience  Cloudsight Nexus in three short blocks, on the dark band (data/experience.ts)
   building    two products in progress, a screenshot each, no links (data/building.ts)
   stack       every tool once, then what I am learning (data/stack.ts)
   contact     the footer (components/site/SiteFooter.tsx)
 */
 
-/** Set at build time by next.config.ts: the resume button shows only when public/resume.pdf exists. */
+/** Set at build time by next.config.ts: the resume button shows only when public/resume.pdf exists.
+ *  Until then "Email me" is the primary button. */
 const HAS_RESUME = process.env.HAS_RESUME === "1";
-
-/** A case study line. Anything that starts with "TODO:" is a missing fact, and is marked as one. */
-function Fact({ children }: { children: string }) {
-  return <p className={children.startsWith("TODO:") ? "todo" : undefined}>{children}</p>;
-}
 
 function ToolRow({ group }: { group: ToolGroup }) {
   return (
@@ -57,7 +53,7 @@ export default async function Home() {
               <p className="hero__lead">{profile.description}</p>
               <div className="btn-row">
                 {HAS_RESUME && <a className="btn btn--primary" href="/resume.pdf" download>Download resume</a>}
-                <a className="btn btn--secondary" href={profile.contact.email.href}>Email me</a>
+                <a className={HAS_RESUME ? "btn btn--secondary" : "btn btn--primary"} href={profile.contact.email.href}>Email me</a>
               </div>
             </div>
           </div>
@@ -87,32 +83,15 @@ export default async function Home() {
         <div className="wrap">
           <div className="section-head">
             <h2 id="experience-h">
-              {job.role} at {job.company.replace(" Inc.", "")}
+              {job.role} at {job.company}
             </h2>
             <p>{job.period.replace("–", "to")}</p>
           </div>
-          <div className="cases">
-            {job.caseStudies.map((c) => (
-              <article className="case" key={c.id} aria-labelledby={`case-${c.id}`}>
-                <h3 id={`case-${c.id}`}>{c.title}</h3>
-                <dl className="case__facts">
-                  <div>
-                    <dt>Problem</dt>
-                    <dd><Fact>{c.problem}</Fact></dd>
-                  </div>
-                  <div>
-                    <dt>My role</dt>
-                    <dd><Fact>{c.role}</Fact></dd>
-                  </div>
-                  <div>
-                    <dt>Stack</dt>
-                    <dd><Fact>{c.stack}</Fact></dd>
-                  </div>
-                  <div>
-                    <dt>Result</dt>
-                    <dd>{c.result.map((r) => <Fact key={r}>{r}</Fact>)}</dd>
-                  </div>
-                </dl>
+          <div className="areas">
+            {job.areas.map((a) => (
+              <article className="area" key={a.title}>
+                <h3>{a.title}</h3>
+                <p>{a.text}</p>
               </article>
             ))}
           </div>

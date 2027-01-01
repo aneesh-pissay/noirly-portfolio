@@ -33,13 +33,14 @@ test("the hero text shows without any script", async ({ browser }) => {
   await context.close();
 });
 
-test("each case study names its problem, role, stack and result", async ({ page }) => {
+test("the experience shows three blocks, and nothing is left to fill in", async ({ page }) => {
   await gotoHome(page);
-  const cases = page.locator("#experience article");
-  await expect(cases).toHaveCount(3);
-  for (const item of await cases.all()) {
-    await expect(item.locator("dt")).toHaveText(["Problem", "My role", "Stack", "Result"]);
-  }
+  await expect(page.locator("#experience article h3")).toHaveText([
+    "Web and mobile apps",
+    "Backend and APIs",
+    "Cloud and performance",
+  ]);
+  await expect(page.locator("body")).not.toContainText(/TODO/);
 });
 
 test("currently building shows two labelled items and no links", async ({ page }) => {
@@ -58,11 +59,17 @@ test("the stack lists each tool once", async ({ page }) => {
   await expect(page.locator("#stack").getByText("Currently learning")).toBeVisible();
 });
 
-test("the resume button shows only when the file exists", async ({ page }) => {
+test("email is the primary button until the resume file exists", async ({ page }) => {
   await gotoHome(page);
-  const button = page.getByRole("link", { name: "Download resume" });
-  if (existsSync("public/resume.pdf")) await expect(button).toHaveAttribute("href", "/resume.pdf");
-  else await expect(button).toHaveCount(0);
+  const hero = page.locator(".hero");
+  const resume = page.getByRole("link", { name: "Download resume" });
+  if (existsSync("public/resume.pdf")) {
+    await expect(resume).toHaveAttribute("href", "/resume.pdf");
+    await expect(hero.locator(".btn--primary")).toHaveText("Download resume");
+  } else {
+    await expect(resume).toHaveCount(0);
+    await expect(hero.locator(".btn--primary")).toHaveText("Email me");
+  }
 });
 
 test("the contact form is gone, and so is every link to it", async ({ page, request }) => {
