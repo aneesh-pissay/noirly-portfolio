@@ -198,6 +198,10 @@ html[data-mode="dark"] :is(.frame--cta, .frame--lit, .footer--statement) { --act
 .tools__row:last-child { padding-bottom: 0; }
 .tools dt { font-weight: 500; }
 .tools dd { margin: 0; }
+.tools__note { display: block; margin-top: var(--s-1); font-weight: 400; font-size: var(--t-small); line-height: 1.5; color: var(--muted); }
+.certs { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-1); }
+.certs a { display: inline-flex; align-items: center; min-height: 44px; line-height: 1.4; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-strong); }
+.certs a:hover { text-decoration-color: currentColor; }
 @media (max-width: 767px) { .tools__row { grid-template-columns: minmax(0, 1fr); } }
 
 /* the Projects section on the home page (behind SHOW_PROJECTS): four cards in a row, then two, then one */

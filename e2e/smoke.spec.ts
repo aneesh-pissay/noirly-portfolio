@@ -67,6 +67,18 @@ test("the stack lists each tool once", async ({ page }) => {
   await expect(page.locator("#stack").getByText("Currently learning")).toBeVisible();
 });
 
+test("each course certificate opens its PDF", async ({ page, request }) => {
+  await gotoHome(page);
+  const links = page.locator("#certificates a");
+  await expect(links).toHaveCount(3);
+  for (const href of await links.evaluateAll((els) => els.map((el) => el.getAttribute("href")!))) {
+    const response = await request.get(href);
+    expect(response.status(), href).toBe(200);
+    expect(response.headers()["content-type"], href).toContain("application/pdf");
+  }
+  await expect(page.locator("#certificates")).not.toContainText(/certified/i);
+});
+
 test("email is the primary button until the resume file exists", async ({ page }) => {
   await gotoHome(page);
   const hero = page.locator(".hero");

@@ -1,5 +1,6 @@
 import { KitScripts } from "@/components/site/KitScripts";
 import { building } from "@/data/building";
+import { certificates } from "@/data/certificates";
 import { learning, stack, type ToolGroup } from "@/data/stack";
 import { getPortfolioContent } from "@/lib/content/server";
 import { SHOW_PROJECTS } from "@/lib/site";
@@ -10,7 +11,8 @@ import { SHOW_PROJECTS } from "@/lib/site";
   work        Projects, only while SHOW_PROJECTS is on (lib/site.ts)
   experience  Cloudsight Nexus in three short blocks, on the dark band (data/experience.ts)
   building    two products in progress, a screenshot and its main tools each, no links (data/building.ts)
-  stack       every tool once, then what I am learning (data/stack.ts)
+  stack       every tool once, then what I am learning (data/stack.ts) and the course
+              certificates, each opening its PDF (data/certificates.ts)
   contact     the footer (components/site/SiteFooter.tsx)
 */
 
@@ -130,6 +132,21 @@ export default async function Home() {
           </div>
           <dl className="tools">
             {[...stack, learning].map((g) => <ToolRow key={g.name} group={g} />)}
+            <div className="tools__row" id="certificates">
+              <dt>
+                Course certificates
+                <span className="tools__note">{certificates.issuer}, {certificates.completed}</span>
+              </dt>
+              <dd>
+                <ul className="certs">
+                  {certificates.items.map((c) => (
+                    <li key={c.file}>
+                      <a href={c.file}>{c.course}</a>
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
           </dl>
         </div>
       </section>
