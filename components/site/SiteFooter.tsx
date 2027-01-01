@@ -22,7 +22,7 @@ export function SiteFooter({ profile, projects }: { profile: Profile; projects: 
                 {profile.name} — {profile.role}
               </a>
               <p className="footer__lede">
-                Selected work across web, mobile, AI systems, and the Noirly product family.
+                Full stack web and mobile development.
               </p>
             </div>
             {SHOW_PROJECTS && <div className="span-2 footer__col">
@@ -44,8 +44,9 @@ export function SiteFooter({ profile, projects }: { profile: Profile; projects: 
             <div className={SHOW_PROJECTS ? "span-2 footer__col" : "span-3 footer__col"}>
               <h3>Site</h3>
               <ul>
-                {SHOW_PROJECTS ? <li><a href="/work">All projects</a></li> : <li><a href="/#approach">Approach</a></li>}
+                {SHOW_PROJECTS && <li><a href="/work">All projects</a></li>}
                 <li><a href="/#experience">Experience</a></li>
+                <li><a href="/#building">Currently building</a></li>
                 <li><a href="/#stack">Stack</a></li>
               </ul>
             </div>

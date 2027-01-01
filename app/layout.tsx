@@ -16,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const { profile } = await getPortfolioContent();
   const title = `${profile.name} — ${profile.role} | Noirly Portfolio`;
   const description =
-    "Full Stack & AI Engineer with 5+ years building scalable web, mobile, and AI-powered applications with React, Next.js, TypeScript, Node.js, MongoDB, AWS, RAG, and MCP.";
+    "Full Stack & AI Engineer with 5+ years building web and mobile applications with React, Next.js, React Native, TypeScript, Node.js, MongoDB, and AWS.";
 
   return {
     metadataBase: new URL("https://www.aneesh-pissay.in"),
@@ -82,7 +82,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   };
 
   return (
-    // The kit's scripts set classes on <html> before React hydrates (the hero's entrance guard).
+    // The kit's scripts set classes on <html> before React hydrates (the theme).
     <html
       lang="en"
       data-type="software"
@@ -104,25 +104,10 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <style dangerouslySetInnerHTML={{ __html: THEME_CSS }} />
         <script nonce={nonce} dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />
         <link rel="stylesheet" href="/assets/ui/base.css" />
-        <link rel="stylesheet" href="/assets/ui/code/fragment.css" />
-        <link rel="stylesheet" href="/assets/ui/files/fragment.css" />
-        <link rel="stylesheet" href="/assets/ui/pipeline-board/fragment.css" />
-        <link rel="stylesheet" href="/assets/diagrams/diagram.css" />
         <link rel="stylesheet" href="/site.css" />
-        <script
-          nonce={nonce}
-          dangerouslySetInnerHTML={{
-            __html:
-              "document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700);" +
-              "document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)",
-          }}
-        />
         {/* Blocking on purpose: it sets the ground before the first paint. */}
         {/* eslint-disable-next-line @next/next/no-sync-scripts */}
         <script nonce={nonce} src="/assets/backgrounds/backgrounds.js" />
-        <link rel="modulepreload" href="/assets/moments/moments.js" />
-        <link rel="modulepreload" href="/assets/moments/lib.js" />
-        <link rel="modulepreload" href="/assets/moments/word-highlight/moment.js" />
         <script
           type="application/ld+json"
           nonce={nonce}
@@ -131,12 +116,10 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       </head>
       <body>
         {/*
-          type: software (a full stack and AI engineer; the projects are hidden, lib/site.ts)
-          deal: hero centred, nav nav-centre (nav-cards dealt; no photographs, so dealt again), close close-type,
+          type: software (a full stack and AI engineer; the projects are behind a flag, lib/site.ts)
+          deal: hero centred, words only, nothing hidden on load; nav nav-centre, close close-type,
           footer footer-statement, rhythm dark-band, buttons pill, mark wordmark (the client's own logo replaces it),
           ground sage, palette stone-blueprint, type epilogue, radius sharp
-          effect: grain-gradient in the hero window (the stack in five groups)
-          moments: word-highlight in #approach
         */}
         <SiteHeader profile={profile} projects={projects} />
         <main id="top">{children}</main>
