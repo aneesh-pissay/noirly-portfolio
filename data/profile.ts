@@ -37,8 +37,8 @@ export interface Profile {
 
 export const profile: Profile = {
   name: "Aneesh Pissay",
-  role: "Full Stack & AI Engineer",
-  badge: "Full Stack & AI Engineer · 5+ years",
+  role: "Full Stack Developer",
+  badge: "Full Stack Developer · 5+ years",
   title: "I build web and mobile products end to end",
   description:
     "I'm Aneesh, a full stack developer. For 5+ years I've built web and mobile apps, the APIs behind them and their cloud deployments. I'm now learning to build AI features.",

@@ -14,9 +14,9 @@ export const viewport: Viewport = {
 
 export async function generateMetadata(): Promise<Metadata> {
   const { profile } = await getPortfolioContent();
-  const title = `${profile.name} — ${profile.role} | Noirly Portfolio`;
+  const title = `${profile.name} — ${profile.role}`;
   const description =
-    "Full Stack & AI Engineer with 5+ years building web and mobile applications with React, Next.js, React Native, TypeScript, Node.js, MongoDB, and AWS.";
+    "Full Stack Developer with 5+ years building web and mobile applications with React, Next.js, React Native, TypeScript, Node.js, MongoDB, and AWS.";
 
   return {
     metadataBase: new URL("https://www.aneesh-pissay.in"),
@@ -37,7 +37,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       url: "https://www.aneesh-pissay.in",
-      siteName: "Noirly Portfolio",
+      siteName: profile.name,
       type: "website",
     },
     twitter: { card: "summary_large_image", title, description },
@@ -70,7 +70,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "WebSite", name: "Noirly Portfolio", url: "https://www.aneesh-pissay.in/" },
+      { "@type": "WebSite", name: profile.name, url: "https://www.aneesh-pissay.in/" },
       {
         "@type": "Person",
         name: profile.name,
@@ -116,7 +116,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       </head>
       <body>
         {/*
-          type: software (a full stack and AI engineer; the projects are behind a flag, lib/site.ts)
+          type: software (a full stack developer; the projects are behind a flag, lib/site.ts)
           deal: hero centred, words only, nothing hidden on load; nav nav-centre, close close-type,
           footer footer-statement, rhythm dark-band, buttons pill, mark wordmark (the client's own logo replaces it),
           ground sage, palette stone-blueprint, type epilogue, radius sharp

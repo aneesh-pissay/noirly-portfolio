@@ -1,6 +1,7 @@
 import type { Profile } from "@/data/profile";
 import type { Project } from "@/data/projects";
 import { SHOW_PROJECTS } from "@/lib/site";
+import { CopyEmail } from "./CopyEmail";
 
 /** footer.closing as footer-statement: the close-type close (row 1), then the directory (row 2). */
 export function SiteFooter({ profile, projects }: { profile: Profile; projects: Project[] }) {
@@ -12,6 +13,13 @@ export function SiteFooter({ profile, projects }: { profile: Profile; projects: 
           <div className="section-head">
             <h2 id="close-h">{profile.ctaTitle}</h2>
             <p>{profile.ctaSubtitle}</p>
+          </div>
+          <div className="contact">
+            <div className="btn-row">
+              <a className="btn btn--primary" href={contact.email.href}>Email me</a>
+              <a className="btn btn--secondary" href={contact.linkedin.href} rel="noopener noreferrer">LinkedIn</a>
+            </div>
+            <CopyEmail email={contact.email.label} />
           </div>
         </div>
         <div className="closing__links">
@@ -62,7 +70,7 @@ export function SiteFooter({ profile, projects }: { profile: Profile; projects: 
           </div>
           <div className="footer__legal">
             <span>
-              &copy; 2026 {profile.name}
+              &copy; {new Date().getFullYear()} {profile.name}
             </span>
             <span>Product names and logos are trademarks of their owners</span>
           </div>

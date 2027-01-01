@@ -164,6 +164,19 @@ html[data-mode="dark"] :is(.frame--cta, .frame--lit, .footer--statement) { --act
 /* the closing line starts at the top of the footer, as every section's heading does */
 @media (min-width: 640px) { footer .closing__cta.close--type { align-self: start; } }
 
+/* contact: the buttons, then the address in plain sight with its copy button */
+.contact { display: grid; gap: var(--s-4); justify-items: start; flex: none; }
+/* where the words and the contact block do not fit side by side, the block goes under the words */
+@media (min-width: 640px) { footer .closing__cta.close--type { flex-wrap: wrap; } .closing__cta.close--type > .section-head { flex: 1 1 320px; } }
+.copy-email { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); color: var(--ink); }
+.copy-email__button {
+  height: 44px; min-width: 96px; padding: 0 var(--s-4); border: 1px solid var(--line-strong); border-radius: var(--r-btn);
+  background: transparent; color: var(--ink); font: 500 var(--t-small)/1 var(--font-text); cursor: pointer;
+  transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.copy-email__button:hover { background: color-mix(in oklab, var(--ink) 8%, transparent); border-color: var(--ink); }
+@media (max-width: 639px) { .contact { width: 100%; justify-items: stretch; } .copy-email { justify-content: space-between; } }
+
 /* experience: three short blocks side by side, stacked from a tablet down */
 .areas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-7) var(--s-6); }
 .area { display: grid; gap: var(--s-4); align-content: start; padding-top: var(--s-5); border-top: 1px solid var(--line-strong); }
@@ -176,6 +189,7 @@ html[data-mode="dark"] :is(.frame--cta, .frame--lit, .footer--statement) { --act
 .build__shot { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--line-strong); border-radius: var(--r-lg); }
 .build__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-2) var(--s-3); margin-top: var(--s-2); }
 .build > p { max-width: 52ch; line-height: 1.6; }
+.tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-2); }
 @media (max-width: 639px) { .builds { grid-template-columns: minmax(0, 1fr); } }
 
 /* the stack: a group a row, its name beside its tools */

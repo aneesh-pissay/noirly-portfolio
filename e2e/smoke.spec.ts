@@ -14,13 +14,16 @@ test("home renders every section in order, without page errors", async ({ page }
   expect(errors).toEqual([]);
 });
 
-test("the hero introduces a full stack and AI engineer in the first person", async ({ page }) => {
+test("the hero introduces a full stack developer in the first person", async ({ page }) => {
   await gotoHome(page);
   const hero = page.locator(".hero");
   await expect(hero.getByRole("heading", { level: 1 })).toHaveText("I build web and mobile products end to end");
-  await expect(hero.getByText("Full Stack & AI Engineer · 5+ years")).toBeVisible();
+  await expect(hero.getByText("Full Stack Developer · 5+ years")).toBeVisible();
   await expect(hero.getByText("I'm Aneesh, a full stack developer.")).toBeVisible();
   await expect(hero.getByRole("link", { name: "Email me" })).toHaveAttribute("href", /^mailto:/);
+  await expect(hero.getByRole("link", { name: "LinkedIn" })).toHaveAttribute("href", /linkedin\.com/);
+  await expect(hero.getByRole("link", { name: "GitHub" })).toHaveAttribute("href", /github\.com/);
+  await expect(page).toHaveTitle("Aneesh Pissay — Full Stack Developer");
 });
 
 test("the hero text shows without any script", async ({ browser }) => {
@@ -50,6 +53,11 @@ test("currently building shows two labelled items and no links", async ({ page }
   await expect(section.locator("article img")).toHaveCount(2);
   await expect(section.getByText("In progress")).toHaveCount(2);
   await expect(section.locator("a")).toHaveCount(0);
+  for (const card of await section.locator("article").all()) {
+    const tags = await card.locator(".tags li").count();
+    expect(tags).toBeGreaterThanOrEqual(3);
+    expect(tags).toBeLessThanOrEqual(4);
+  }
 });
 
 test("the stack lists each tool once", async ({ page }) => {
@@ -82,10 +90,32 @@ test("the contact form is gone, and so is every link to it", async ({ page, requ
 test("the footer keeps the contact links and the privacy policy", async ({ page }) => {
   await gotoHome(page);
   const footer = page.getByRole("contentinfo");
-  await expect(footer.getByRole("link", { name: "Email" })).toHaveAttribute("href", /^mailto:/);
-  await expect(footer.getByRole("link", { name: "LinkedIn" })).toHaveAttribute("href", /linkedin\.com/);
+  await expect(footer.getByRole("link", { name: "Email me" })).toHaveAttribute("href", /^mailto:/);
+  await expect(footer.getByRole("link", { name: "LinkedIn" }).first()).toHaveAttribute("href", /linkedin\.com/);
   await expect(footer.getByRole("link", { name: "GitHub" })).toHaveAttribute("href", /github\.com/);
   await expect(footer.getByRole("link", { name: /privacy policy/ })).toBeVisible();
+  await expect(footer).toContainText(`© ${new Date().getFullYear()} Aneesh Pissay`);
+});
+
+test("the contact section shows the address and copies it", async ({ page, context, browserName }) => {
+  test.skip(browserName !== "chromium", "clipboard permissions are Chromium only");
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await gotoHome(page);
+  const contact = page.locator("#contact .contact");
+  const address = (await contact.locator(".copy-email > span").first().innerText()).trim();
+  await expect(contact.getByRole("link", { name: "Email me" })).toHaveAttribute("href", `mailto:${address}`);
+  await contact.getByRole("button", { name: "Copy email address" }).click();
+  await expect(contact.getByRole("status")).toHaveText("Email address copied");
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(address);
+});
+
+test("an unknown address shows the styled 404 page with a way home", async ({ page }) => {
+  const response = await page.goto("/no-such-page");
+  expect(response!.status()).toBe(404);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Page not found");
+  await expect(page.getByRole("contentinfo")).toBeVisible();
+  await page.getByRole("link", { name: "Back to home" }).click();
+  await expect(page).toHaveURL(/\/$/);
 });
 
 for (const path of ["/", "/projects/noirly-messenger/privacy-policy"]) {
