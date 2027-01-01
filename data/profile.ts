@@ -39,9 +39,9 @@ export const profile: Profile = {
   name: "Aneesh Pissay",
   role: "Full Stack & AI Engineer",
   badge: "Full Stack & AI Engineer · 5+ years",
-  title: "Building scalable web, mobile, and AI-powered products",
+  title: "I build web and mobile products end to end",
   description:
-    "Full stack and AI software delivery — responsive web and mobile interfaces, APIs, RAG pipelines, agent workflows, and production AWS deployments.",
+    "I'm Aneesh, a full stack developer. For 5+ years I've built web and mobile apps, the APIs behind them and their cloud deployments. I'm now learning to build AI features.",
   heroStats: [
     { value: "5+", label: "Years experience" },
     { value: "Full Stack", label: "Web · Mobile · AI" },
@@ -80,7 +80,7 @@ export const profile: Profile = {
   workSubtitle: "Selected projects that showcase an approach to design and engineering",
   ctaTitle: "Let's connect",
   ctaSubtitle:
-    "Open to full stack and AI engineering opportunities and interesting technical collaborations.",
+    "Open to full stack and AI engineering opportunities.",
   contact: {
     email: { label: "aneeshpissay330@gmail.com", href: "mailto:aneeshpissay330@gmail.com" },
     linkedin: {

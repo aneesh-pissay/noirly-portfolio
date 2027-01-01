@@ -26,12 +26,6 @@
   .app > .app__pane + .app__pane { border-top: 0; }
 }
 
-/* the six product cards: the real logo on the card ground */
-#work .panel { --p-h: 240px; }
-.logo-tile { position: absolute; inset: 0; display: grid; place-items: center; z-index: 1; }
-.logo-tile img { width: 96px; height: 96px; padding: 12px; border-radius: var(--r-md); background: var(--surface); }
-@media (max-width: 639px) { #work .panel { --p-h: 160px; } .logo-tile img { width: 72px; height: 72px; } }
-
 /* plain fact lines under a split's text */
 .facts { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); font-size: var(--t-body); line-height: 1.6; }
 
@@ -77,12 +71,6 @@
 @media (max-width: 1023px) { .case-cols > :first-child, .case-cols > :last-child { grid-column: 1 / -1; } }
 .work-logo { width: 56px; height: 56px; padding: 8px; border-radius: var(--r-md); background: var(--surface); }
 
-/* ---- fit each section to its screens at every width (layout-v4.md, check.mjs findings) ---- */
-@media (min-width: 1024px) { #work .grid > .card.span-4 { grid-column: span 4; } }
-.card__type { display: none; }
-@media (max-width: 1023px) { #work .card__desc { display: none; } #work .card__type { display: block; } }
-@media (min-width: 640px) and (max-width: 1023px) { #work { --h: 1; } #work.g2 > .wrap { display: flex; flex-direction: column; row-gap: var(--s-5); } #work.g2 > .wrap > .group { width: 100%; } #work .wrap > .grid, #work .group > .grid { width: 100%; } #work .grid > .card.span-4 { grid-column: span 4; } #work .panel { --p-h: 180px; } }
-@media (max-width: 639px) { #work { --hm: 1; } #work.g2 > .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 12px; align-content: start; } #work .wrap > .group, #work .wrap > .grid, #work .group > .grid { display: contents; } #work .section-head { grid-column: 1 / -1; } #work .grid > .card.span-4 { grid-column: auto; gap: 8px; } #work .card__type { display: none; } #work .panel { --p-h: 86px; } #work .logo-tile img { width: 48px; height: 48px; } #work h3 { font-size: var(--t-body); } }
 @media (min-width: 640px) and (max-width: 1023px) { #experience .frame--split { --ratio: 64%; } #experience .at-corner { --ax: max(24px, calc(50% - 194px)) !important; } }
 @media (min-width: 1024px) and (max-width: 1279px) { #identity .facts { display: none; } }
 @media (max-width: 359px) { #identity { --hm: 2; } }
@@ -110,10 +98,9 @@
 }
 #experience .frame--lit .ui { --fx-bg: #ffffff; --fx-surface: #f4f4f3; --fx-ink: #26251e; --fx-muted: #5a5850; --fx-accent: var(--p-accent); --fx-accent-ink: var(--p-accent-ink); }
 html[data-mode="dark"] #experience .frame--lit .ui { --fx-bg: var(--ground-surface); --fx-surface: var(--ground-bg); --fx-ink: var(--ground-ink); --fx-muted: var(--ground-muted); }
-#approach .t-label { margin-bottom: var(--s-6, 32px); }
 /* headings get the same air as the sections' h2s: the hero headline and the closing heading */
 .hero--centred .hero__c > h1 + .hero__lead { margin-top: var(--s-4, 24px); }
-/* the headline runs wider than the kit's 16ch from a tablet up, so it stays on two lines and the window keeps its height */
+/* the headline runs wider than the kit's 16ch from a tablet up, so it stays on one or two lines */
 @media (min-width: 768px) { .hero--centred .hero__c { max-width: 1080px; } .hero--centred h1 { max-width: none; } }
 .closing__cta.close--type .section-head > h2 + p { margin-top: var(--s-4, 24px); }
 /* the closing button sits at its own size beside the words, its arrow next to the label */
@@ -168,85 +155,47 @@ html[data-mode="dark"] .theme__swatch::before { background: var(--sw-d); }
 html[data-mode="dark"] .nav__logo-img { filter: invert(1); }
 /* dark mode: buttons on the lit ground keep the page's action colour, as they do in light mode (one action, one look) */
 html[data-mode="dark"] :is(.frame--cta, .frame--lit, .footer--statement) { --action: var(--p-action); --action-ink: var(--p-action-ink); }
-/* the approach statement in five lines on a desktop, so its last heading line has left the screen before the next section's heading arrives */
-@media (min-width: 1024px) { #approach .mo-wh__text { max-width: 1120px; } }
-/* the hero's window: the stack in four groups of real icons on one panel */
-.hero__window .ly-piece > .hero-stack {
-  width: 100%; max-width: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0; padding: 0; overflow: hidden;
-}
-@media (min-width: 1024px) { .hero--centred .hero__window > .ly-piece { width: min(1080px, calc(100% - 2 * var(--s-6))); } }
-/* each group draws its own left and top line, pulled 1px out, so the outer ones fall outside the panel at any column count */
-.hero-stack__group { padding: 24px 24px 28px; margin: -1px 0 0 -1px; border: solid var(--u-line, var(--line)); border-width: 1px 0 0 1px; display: grid; gap: 18px; align-content: start; }
-.hero-stack__name { font-size: 14px; color: var(--u-muted, var(--muted)); }
-.hero-stack__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
-.hero-stack__list li { display: flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 500; color: var(--u-ink, var(--ink)); }
-.hero-stack__list .ic { width: 32px; height: 32px; object-fit: contain; flex: none; }
-@media (max-width: 1023px) {
-  .hero__window .ly-piece > .hero-stack { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .hero-stack__group:last-child { grid-column: span 2; }
-}
-@media (min-width: 1024px) and (max-width: 1279px) {
-  .hero-stack__group { padding-inline: 16px; }
-  .hero-stack__list li { font-size: 15px; gap: 8px; }
-}
-@media (max-width: 767px) {
-  .hero__window .ly-piece > .hero-stack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  /* the window shows little more than the first row here, so the AI group comes first */
-  .hero-stack__group[data-group="ai"] { order: -1; }
-}
-@media (max-width: 639px) {
-  .hero-stack__group { padding: 16px 12px 18px; gap: 12px; }
-  .hero-stack__list { gap: 10px; }
-  .hero-stack__list li { font-size: 14px; gap: 8px; }
-  .hero-stack__list .ic { width: 24px; height: 24px; }
-}
-/* the stack: four group cards, a panel each, then the group's name and its technologies */
-.stack-groups { row-gap: var(--s-8); }
-@media (min-width: 1024px) { .stack-groups .panel { --p-h: 340px; } }
-.stack-groups > .card > .panel { flex: none; height: var(--p-h); min-height: 0; overflow: hidden; }
-.stack-groups > .card { align-self: start; }
-.stack-groups .panel .dg { position: absolute; inset: 0; }
-.stack-groups .ui-code { width: 100%; }
-.tech-list { list-style: none; margin: var(--s-2) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-5); }
+/* the tools, as a wrapping line of names with their marks */
+.tech-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-5); }
 .tech-list li { display: inline-flex; align-items: center; gap: var(--s-2); font-size: var(--t-body); color: var(--ink); }
-.tech-list .ic { width: 24px; height: 24px; object-fit: contain; }
-@media (max-width: 1023px) { .stack-groups > .card.span-6 { grid-column: 1 / -1; } .stack-groups .panel { --p-h: 400px; } }
-@media (max-width: 639px) { .stack-groups .panel { --p-h: 300px; } }
 /* every stack icon on a small white tile, so dark marks (AWS, Next.js) read on a dark ground too */
-:is(.hero-stack__list, .tech-list) .ic { background: #ffffff; border-radius: 8px; padding: 5px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .08); }
-.tech-list .ic { width: 32px; height: 32px; }
-.stack-groups .ui-files__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-@media (max-width: 639px) {
-  .stack-groups .ui-code { font-size: 11px; }
-  .stack-groups .ui-code .ui-code__ln { white-space: pre-wrap; overflow-wrap: anywhere; padding-left: 40px; padding-right: 12px; }
-}
+.tech-list .ic { width: 32px; height: 32px; object-fit: contain; background: #ffffff; border-radius: 8px; padding: 5px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .08); }
 
-/* experience: what was done, one row each, a line icon on a small tile beside it */
-.xp-list { list-style: none; margin: 0; padding: 0; display: grid; align-content: start; }
-.xp-list > li { display: flex; align-items: center; gap: var(--s-4); padding-block: 20px; border-bottom: 1px solid var(--line); font-size: 20px; line-height: 1.4; color: var(--ink); }
-.xp-list > li:first-child { padding-top: 0; }
-.xp-list__ic { flex: none; width: 48px; height: 48px; border-radius: 12px; background: var(--surface); position: relative; }
-.xp-list__ic::before { content: ""; position: absolute; inset: 12px; background: currentColor; -webkit-mask: var(--ic) center / contain no-repeat; mask: var(--ic) center / contain no-repeat; }
-@media (max-width: 639px) { .xp-list > li { font-size: 16px; padding-block: 14px; gap: var(--s-3); } .xp-list__ic { width: 40px; height: 40px; } .xp-list__ic::before { inset: 10px; } }
-/* a phone: the code card drops its hint line, which ran past the card onto the ground */
-@media (max-width: 639px) { .stack-groups .ui-code__hint { display: none; } }
-/* desktop: the first screen holds the heading and two cards, the second only cards, so its panels run taller */
-@media (min-width: 1024px) {
-  #stack .stack-groups .panel { --p-h: 400px; }
-  #delivery .stack-groups .panel, #ai .stack-groups .panel { --p-h: 440px; }
-}
-/* dark mode: the stack panels' ground a mid sage, light enough that the dark cards on it stand off it */
-html[data-mode="dark"] .stack-groups .panel { --ground-bg: #8fa087; --ground-surface: #9cad94; --ground-ink: #101410; --ground-muted: #263024; }
-/* a phone: the code card grows with its wrapped lines, inside a taller panel */
-@media (max-width: 639px) { .stack-groups .ui-code { height: auto; } #delivery .stack-groups .card:first-child .panel { --p-h: 400px; } }
 /* the closing line starts at the top of the footer, as every section's heading does */
 @media (min-width: 640px) { footer .closing__cta.close--type { align-self: start; } }
-@media (max-width: 639px) { #stack .stack-groups .card:first-child .panel { --p-h: 330px; } #delivery .stack-groups .card:last-child .panel { --p-h: 320px; } }
-/* a phone: the three stack sections run to exactly two screens, so the next heading never peeks in */
-@media (max-width: 639px) { #stack, #delivery, #ai { --hm: 2; } }
-/* a desktop: the experience rows a little roomier, so the list runs down its screen */
-@media (min-width: 1024px) { .xp-list > li { padding-block: 30px; } }
+
+/* experience: a case study a row, its title beside its four facts; stacked from a tablet down */
+.cases { display: grid; }
+.case { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--s-5) var(--gutter); padding-block: var(--s-7); border-top: 1px solid var(--line-strong); }
+.case:last-child { padding-bottom: 0; }
+.case > h3 { max-width: 14ch; }
+.case__facts { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-6) var(--s-7); }
+.case__facts > div { display: grid; gap: var(--s-2); align-content: start; }
+.case__facts dt { font-size: var(--t-small); color: var(--muted); }
+.case__facts dd { margin: 0; display: grid; gap: var(--s-3); font-size: var(--t-body); line-height: 1.6; max-width: 46ch; }
+/* a fact still to be written: marked, so it can't be taken for finished text */
+.todo { justify-self: start; padding: var(--s-2) var(--s-3); border: 1px dashed currentColor; border-radius: var(--r-md); }
+@media (max-width: 1023px) { .case { grid-template-columns: minmax(0, 1fr); } .case > h3 { max-width: none; } }
+@media (max-width: 639px) { .case__facts { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); } .case { padding-block: var(--s-6); } }
+
+/* currently building: two screenshots side by side, the name and its label under each */
+.builds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-7) var(--s-5); }
+.build { display: grid; gap: var(--s-3); align-content: start; }
+.build__shot { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--line-strong); border-radius: var(--r-lg); }
+.build__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-2) var(--s-3); margin-top: var(--s-2); }
+.build > p { max-width: 52ch; line-height: 1.6; }
+@media (max-width: 639px) { .builds { grid-template-columns: minmax(0, 1fr); } }
+
+/* the stack: a group a row, its name beside its tools */
+.tools { margin: 0; display: grid; }
+.tools__row { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--s-3) var(--gutter); align-items: center; padding-block: var(--s-4); border-top: 1px solid var(--line); }
+.tools__row:last-child { padding-bottom: 0; }
+.tools dt { font-weight: 500; }
+.tools dd { margin: 0; }
+@media (max-width: 767px) { .tools__row { grid-template-columns: minmax(0, 1fr); } }
+
+/* the Projects section on the home page (behind SHOW_PROJECTS): four cards in a row, then two, then one */
+@media (min-width: 1024px) { .work-grid--home > .card { grid-column: span 3; } }
 
 /* ---- section spacing at every zoom level ----
    The kit makes each section exactly one screen tall. Browser zoom changes the screen's size in CSS pixels, so
@@ -258,20 +207,10 @@ main > :is(section, .section):not(.hero) > .wrap, footer.closing > .wrap { heigh
 main > .hero { height: auto; min-height: 0; padding-block: calc(var(--nav) + clamp(32px, 2vw + 24px, 56px)) var(--sec); }
 main > .hero > .wrap { height: auto; }
 /* two sections on the same ground: one gap between them, not two */
-main > .hero, main > #stack, main > #delivery { padding-bottom: 0; }
+main > .hero:has(+ #work), main > #building { padding-bottom: 0; }
 
-/* hero: the label stands off the headline, and the stack panel sits whole inside its frame, evenly inset */
+/* hero: the label stands off the headline */
 .hero--centred .hero__c > .pill { margin-bottom: var(--s-3); }
-.hero--centred .hero__window {
-  flex: none; min-height: 0; margin-top: var(--s-7); padding: clamp(16px, 3vw, 48px); display: grid; justify-items: center;
-  -webkit-mask-image: none; mask-image: none;
-}
-.hero--centred .hero__window > .ly-piece { position: relative; inset: auto; width: 100%; max-width: 1080px; transform: none; }
-.hero__window .ly-piece > .hero-stack { width: 100%; }
-
-/* experience: the list ends with its last row; stacked, it stands clear of the heading */
-.xp-list > li:last-child { padding-bottom: 0; border-bottom: 0; }
-@media (max-width: 1023px) { #experience .grid.fill { row-gap: var(--s-7); } }
 
 /* footer: the closing words, then the directory */
 footer.closing { padding-bottom: var(--s-7); }
@@ -281,24 +220,7 @@ footer.closing > .wrap { grid-template-rows: auto auto; row-gap: clamp(48px, 4vw
 @media (max-height: 320px) { .nav:not(.is-open) { position: absolute; } }
 main > .section:not(.hero) > .wrap > .fill { flex: none; }
 
-/* 640-1023 (150 to 225% on a laptop): two cards a row, so what is in each panel fits its width */
-.stack-groups .ui-files { min-width: 0; }
-@media (min-width: 640px) and (max-width: 1023px) {
-  .stack-groups .ui-code { height: auto; font-size: 12px; }
-  .stack-groups .ui-code .ui-code__ln { white-space: pre-wrap; overflow-wrap: anywhere; padding-left: 40px; padding-right: 12px; }
-  .stack-groups .ui-code__tab:not(.is-on), .stack-groups .ui-code__hint { display: none; }
-}
-
-/* the stack panels: each as tall as the card inside it plus an even inset, never cropping it; two side by side
-   share one height, and their names and technologies line up (subgrid) */
-.grid.stack-groups { row-gap: 0; }
-.stack-groups > .card.card--open { display: grid; grid-row: span 3; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; row-gap: 0; align-self: stretch; align-content: start; }
-#stack .stack-groups .card > .panel, #delivery .stack-groups .card > .panel, #ai .stack-groups .card > .panel { height: auto; aspect-ratio: auto; min-width: 0; min-height: clamp(280px, 12vw + 220px, 400px); display: grid; grid-template-columns: minmax(0, 1fr); }
-.stack-groups .panel > .stage { position: relative; inset: auto; height: auto; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; padding: clamp(16px, 3vw, 40px); -webkit-mask-image: none; mask-image: none; }
-.stack-groups .panel > .stage > .at-rise { position: static; width: 100%; max-width: 520px; margin-inline: auto; transform: none; }
-.stack-groups .panel > .stage::after { display: none; }
-@media (max-width: 719px) { .stack-groups > .card + .card { margin-top: var(--s-7); } .stack-groups .ui-code__tab:not(.is-on) { display: none; } }
-/* and its theme panel scrolls inside the window instead of running off the bottom */
+/* a very short window: the theme panel scrolls inside the window instead of running off the bottom */
 @media (max-height: 320px) { .theme__panel { max-height: calc(100vh - var(--nav) - 16px); overflow-y: auto; overscroll-behavior: contain; } }
 /* and its open menu keeps the bar whole (name, theme, close) with the links scrolling under it */
 @media (max-height: 320px) and (max-width: 1023px) {
@@ -307,14 +229,5 @@ main > .section:not(.hero) > .wrap > .fill { flex: none; }
   .nav.is-open .nav__links { padding-block: 0 var(--s-3); }
   .nav.is-open .nav__link { height: 44px; }
 }
-/* the kit adds 44px (inline, hence !important) under the hero's panel for its pause button. From 1340 the button fits
-   beside the panel, so the inset stays even; narrower, the same room goes above the panel too */
-@media (min-width: 1340px) { .hero--centred .hero__window[data-ui-pause-room] { padding-bottom: clamp(16px, 3vw, 48px) !important; } }
-@media (min-width: 640px) and (max-width: 1339px) { .hero--centred .hero__window[data-ui-pause-room] { padding-block: 52px !important; } }
 /* the footer's name and role wrap on a phone instead of pushing the page sideways */
 footer .nav__logo { flex: 0 1 auto; max-width: 100%; white-space: normal; line-height: 1.25; }
-/* a technology list beside a longer one stays at the top, under its name */
-.stack-groups .tech-list { align-content: start; }
-/* the AI diagrams are wider and taller than the React one: keep them clear of the panel's edges */
-#ai .stack-groups .panel .dg { inset: 0 24px; width: calc(100% - 48px); }
-@media (max-width: 1279px) { #ai .stack-groups .card > .panel { min-height: 340px; } }

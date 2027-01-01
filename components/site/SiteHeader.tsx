@@ -10,7 +10,7 @@ const Chev = () => (
 );
 
 /** nav-centre: the logo on the left line, the words in the middle, the theme control on the right line.
- *  The Work menu and the Identity link show only while the projects are shown (lib/site.ts). */
+ *  The Work menu shows only while the projects are shown (lib/site.ts). */
 export function SiteHeader({ profile, projects }: { profile: Profile; projects: Project[] }) {
   const half = Math.ceil(projects.length / 2);
   return (
@@ -46,10 +46,10 @@ export function SiteHeader({ profile, projects }: { profile: Profile; projects: 
               </div>
             </div>
           </div>}
-          {SHOW_PROJECTS && <div className="nav__item"><a className="nav__link" href="/#identity">Identity</a></div>}
-          {!SHOW_PROJECTS && <div className="nav__item"><a className="nav__link" href="/#approach">Approach</a></div>}
           <div className="nav__item"><a className="nav__link" href="/#experience">Experience</a></div>
+          <div className="nav__item"><a className="nav__link" href="/#building">Building</a></div>
           <div className="nav__item"><a className="nav__link" href="/#stack">Stack</a></div>
+          <div className="nav__item"><a className="nav__link" href="/#contact">Contact</a></div>
         </nav>
         <div className="nav__actions">
           <ThemeControl />

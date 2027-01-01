@@ -2,9 +2,10 @@ import { expect, test } from "@playwright/test";
 import { gotoHome, isMobile, openMenu } from "./helpers";
 
 const LINKS = [
-  ["Approach", "approach"],
   ["Experience", "experience"],
+  ["Building", "building"],
   ["Stack", "stack"],
+  ["Contact", "contact"],
 ] as const;
 
 test("desktop nav links land on their sections", async ({ page }) => {
