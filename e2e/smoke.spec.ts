@@ -106,7 +106,9 @@ test("the contact form is gone, and so is every link to it", async ({ page, requ
   await gotoHome(page);
   await expect(page.locator("form")).toHaveCount(0);
   await expect(page.locator('a[href*="contact-form"]')).toHaveCount(0);
-  expect((await request.post("/api/contact", { multipart: { name: "x" } })).status()).toBe(404);
+  // GET, because Next.js answers a form post to a missing page with its own Server Action error.
+  // A POST-only route would answer 405 here, so 404 means the route is gone.
+  expect((await request.get("/api/contact")).status()).toBe(404);
 });
 
 test("the footer keeps the contact links", async ({ page }) => {
