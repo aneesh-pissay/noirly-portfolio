@@ -13,14 +13,13 @@ const eslintConfig = [
       "next-env.d.ts",
       "playwright-report/**",
       "test-results/**",
-      // Copied-in tooling and the design kit: not this app's source.
+      // Copied-in tooling: not this app's source.
       ".agents/**",
       ".claude/**",
       ".design-sync/**",
       ".ds-sync/**",
       ".taste-skill/**",
       "ds-bundle/**",
-      "public/assets/**",
     ],
   },
   {
