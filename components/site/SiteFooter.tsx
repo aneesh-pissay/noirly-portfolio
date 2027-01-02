@@ -1,70 +1,58 @@
 import type { Profile } from "@/data/profile";
-import type { Project } from "@/data/projects";
 import { SHOW_PROJECTS } from "@/lib/site";
 
-/** footer.closing as footer-statement: the close-type close (row 1), then the directory (row 2). */
-export function SiteFooter({ profile, projects }: { profile: Profile; projects: Project[] }) {
+/** The closing call on a full field of the accent, then the directory. */
+export function SiteFooter({ profile }: { profile: Profile }) {
   const { contact } = profile;
+  const contacts = [
+    { name: "Email", href: contact.email.href, value: contact.email.label },
+    { name: "LinkedIn", href: contact.linkedin.href, value: new URL(contact.linkedin.href).pathname.slice(1) },
+    { name: "GitHub", href: contact.github.href, value: new URL(contact.github.href).pathname.slice(1) },
+  ];
+
   return (
-    <footer className="footer closing footer--statement" id="contact" aria-labelledby="close-h">
-      <div className="wrap">
-        <div className="closing__cta close--type">
-          <div className="section-head">
-            <h2 id="close-h">{profile.ctaTitle}</h2>
-            <p>{profile.ctaSubtitle}</p>
+    <footer id="contact" aria-labelledby="close-h">
+      <div className="closing">
+        <div className="wrap">
+          <div className="grid">
+            <h2 className="col-head" id="close-h">{profile.ctaTitle}</h2>
+            <div className="col-body">
+              <p className="lead">{profile.ctaSubtitle}</p>
+              <ul className="contact-list">
+                {contacts.map((c) => (
+                  <li key={c.name}>
+                    <a href={c.href} rel="noopener noreferrer">
+                      <strong>{c.name}</strong> <span>{c.value}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
-        <div className="closing__links">
-          <div className="grid">
-            <div className={SHOW_PROJECTS ? "span-4 stack-4" : "span-6 stack-4"}>
-              <a className="nav__logo" href="/#top">
-                <img loading="lazy" className="nav__logo-img" src="/logo.svg" alt="" width={28} height={28} />
-                {profile.name} — {profile.role}
-              </a>
-              <p className="footer__lede">
-                Selected work across web, mobile, AI systems, and the Noirly product family.
-              </p>
-            </div>
-            {SHOW_PROJECTS && <div className="span-2 footer__col">
-              <h3>Products</h3>
-              <ul>
-                {projects.slice(0, 3).map((p) => (
-                  <li key={p.slug}><a href={`/work/${p.slug}`}>{p.title.replace("Noirly ", "")}</a></li>
-                ))}
-              </ul>
-            </div>}
-            {SHOW_PROJECTS && <div className="span-2 footer__col">
-              <h3>More</h3>
-              <ul>
-                {projects.slice(3).map((p) => (
-                  <li key={p.slug}><a href={`/work/${p.slug}`}>{p.title.replace("Noirly ", "")}</a></li>
-                ))}
-              </ul>
-            </div>}
-            <div className={SHOW_PROJECTS ? "span-2 footer__col" : "span-3 footer__col"}>
-              <h3>Site</h3>
-              <ul>
-                {SHOW_PROJECTS ? <li><a href="/work">All projects</a></li> : <li><a href="/#approach">Approach</a></li>}
-                <li><a href="/#experience">Experience</a></li>
-                <li><a href="/#stack">Stack</a></li>
-              </ul>
-            </div>
-            <div className={SHOW_PROJECTS ? "span-2 footer__col" : "span-3 footer__col"}>
-              <h3>Elsewhere</h3>
-              <ul>
-                <li><a href={contact.linkedin.href} rel="noopener noreferrer">LinkedIn</a></li>
-                <li><a href={contact.github.href} rel="noopener noreferrer">GitHub</a></li>
-                <li><a href={contact.email.href}>Email</a></li>
-                <li><a href="/projects/noirly-messenger/privacy-policy">Noirly Messenger privacy policy</a></li>
-              </ul>
-            </div>
+      </div>
+      <div className="wrap directory">
+        <div className="grid">
+          <div className="col-head">
+            <a className="brand" href="/#top">
+              <img loading="lazy" src="/logo.svg" alt="" width={28} height={28} />
+              {profile.name}
+            </a>
+            <p className="directory__lede">
+              Selected work across web, mobile, AI systems, and the Noirly product family.
+            </p>
           </div>
-          <div className="footer__legal">
-            <span>
-              &copy; 2026 {profile.name}
-            </span>
-            <span>Product names and logos are trademarks of their owners</span>
-          </div>
+          <ul className="col-body">
+            {SHOW_PROJECTS ? <li><a href="/work">All projects</a></li> : null}
+            <li><a href="/#approach">Approach</a></li>
+            <li><a href="/#experience">Experience</a></li>
+            <li><a href="/#stack">Stack</a></li>
+            <li><a href="/projects/noirly-messenger/privacy-policy">Noirly Messenger privacy policy</a></li>
+          </ul>
+        </div>
+        <div className="legal">
+          <span>&copy; 2026 {profile.name}</span>
+          <span>Product names and logos are trademarks of their owners</span>
         </div>
       </div>
     </footer>

@@ -25,8 +25,7 @@ const eslintConfig = [
   },
   {
     rules: {
-      // Internal links are plain <a> on purpose: the kit's scripts run once per full page load
-      // (components/site/KitScripts.tsx).
+      // Internal links are plain <a> on purpose: most are hash links to the home page's sections.
       "@next/next/no-html-link-for-pages": "off",
     },
   },
