@@ -1,10 +1,10 @@
 import { expect, test } from "@playwright/test";
-import { SHOW_BUILDING } from "../lib/site";
+import { SHOW_BUILDING, SHOW_INDEPENDENT_PROJECTS } from "../lib/site";
 import { gotoHome, isMobile, openMenu } from "./helpers";
 
 const LINKS = [
   ["Experience", "experience"],
-  ["Projects", "projects"],
+  ...(SHOW_INDEPENDENT_PROJECTS ? [["Projects", "projects"]] : []),
   ...(SHOW_BUILDING ? [["Building", "building"]] : []),
   ["Stack", "stack"],
   ["Contact", "contact"],

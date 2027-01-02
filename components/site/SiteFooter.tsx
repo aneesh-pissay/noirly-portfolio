@@ -1,5 +1,5 @@
 import type { Profile } from "@/data/profile";
-import { SHOW_BUILDING, SHOW_PROJECTS } from "@/lib/site";
+import { SHOW_BUILDING, SHOW_INDEPENDENT_PROJECTS, SHOW_PROJECTS } from "@/lib/site";
 
 /** The closing call on a full field of the accent, then the directory. */
 export function SiteFooter({ profile }: { profile: Profile }) {
@@ -45,7 +45,7 @@ export function SiteFooter({ profile }: { profile: Profile }) {
           <ul className="col-body">
             {SHOW_PROJECTS ? <li><a href="/work">All projects</a></li> : null}
             <li><a href="/#experience">Experience</a></li>
-            <li><a href="/#projects">Projects</a></li>
+            {SHOW_INDEPENDENT_PROJECTS ? <li><a href="/#projects">Projects</a></li> : null}
             {SHOW_BUILDING ? <li><a href="/#building">Currently building</a></li> : null}
             <li><a href="/#stack">Stack</a></li>
           </ul>

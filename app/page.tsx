@@ -4,14 +4,14 @@ import type { WorkArea } from "@/data/experience";
 import { independentProjects } from "@/data/independent-projects";
 import { learning, stack } from "@/data/stack";
 import { getPortfolioContent } from "@/lib/content/server";
-import { SHOW_BUILDING, SHOW_PROJECTS } from "@/lib/site";
+import { SHOW_BUILDING, SHOW_INDEPENDENT_PROJECTS, SHOW_PROJECTS } from "@/lib/site";
 
 /*
   The home page, for job applications. One section each, in this order:
   hero        who I am in the first person, the resume and the email
   work        All projects, only while SHOW_PROJECTS is on (lib/site.ts)
   experience  Cloudsight Nexus in three short blocks (data/experience.ts)
-  projects    two of my own builds, with their links (data/independent-projects.ts)
+  projects    two of my own builds, only while SHOW_INDEPENDENT_PROJECTS is on (data/independent-projects.ts)
   building    two products in progress, only while SHOW_BUILDING is on (data/building.ts)
   stack       every tool once, then what I am learning (data/stack.ts)
   contact     the footer (components/site/SiteFooter.tsx)
@@ -51,7 +51,7 @@ export default async function Home() {
             <div className="hero__intro">
               <p className="lead hero__lead">{profile.description}</p>
               <div className="btn-row">
-                {HAS_RESUME && <a className="btn btn--primary" href="/resume.pdf" download>Download resume</a>}
+                {HAS_RESUME && <a className="btn btn--primary" href="/resume.pdf" download="Aneesh_Pissay_Resume.pdf">Download resume</a>}
                 <a className={HAS_RESUME ? "btn btn--secondary" : "btn btn--primary"} href={profile.contact.email.href}>Email me</a>
               </div>
             </div>
@@ -103,7 +103,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="section section--ruled" id="projects" aria-labelledby="projects-h">
+      {SHOW_INDEPENDENT_PROJECTS && <section className="section section--ruled" id="projects" aria-labelledby="projects-h">
         <div className="wrap">
           <div className="grid">
             <h2 className="col-head" id="projects-h">Projects</h2>
@@ -121,7 +121,7 @@ export default async function Home() {
             </div>
           </div>
         </div>
-      </section>
+      </section>}
 
       {SHOW_BUILDING && <section className="section bento" id="building" aria-labelledby="building-h">
         <div className="wrap">

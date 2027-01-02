@@ -9,10 +9,12 @@ export function SiteHeader({
   name,
   projects,
   showBuilding,
+  showProjects,
 }: {
   name: string;
   projects: { slug: string; title: string }[];
   showBuilding: boolean;
+  showProjects: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
@@ -52,7 +54,7 @@ export function SiteHeader({
               </details>
             ) : null}
             <a className="nav__link" href="/#experience" onClick={close}>Experience</a>
-            <a className="nav__link" href="/#projects" onClick={close}>Projects</a>
+            {showProjects ? <a className="nav__link" href="/#projects" onClick={close}>Projects</a> : null}
             {showBuilding ? <a className="nav__link" href="/#building" onClick={close}>Building</a> : null}
             <a className="nav__link" href="/#stack" onClick={close}>Stack</a>
             <a className="nav__link" href="/#contact" onClick={close}>Contact</a>

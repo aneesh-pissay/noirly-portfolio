@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { expect, test } from "@playwright/test";
-import { SHOW_BUILDING, SHOW_PROJECTS } from "../lib/site";
+import { SHOW_BUILDING, SHOW_INDEPENDENT_PROJECTS, SHOW_PROJECTS } from "../lib/site";
 import { SECTIONS, gotoHome } from "./helpers";
 
 test("home renders every section in order, without page errors", async ({ page }) => {
@@ -64,6 +64,7 @@ test("the experience links to the company, VitalMinds and its store pages", asyn
 });
 
 test("the projects link to their live site and code", async ({ page }) => {
+  test.skip(!SHOW_INDEPENDENT_PROJECTS, "only while lib/site.ts shows the section");
   await gotoHome(page);
   const projects = page.locator("#projects");
   await expect(projects.locator("article h3")).toHaveText(["Noirly Flow", "Noirly Ledger"]);
@@ -84,7 +85,8 @@ test("the experience names only the stack used at work", async ({ page }) => {
 test("no other product is named while products are hidden", async ({ page }) => {
   test.skip(SHOW_BUILDING || SHOW_PROJECTS, "only while lib/site.ts hides the other products");
   const html = await (await page.goto("/"))!.text();
-  for (const name of ["AlgoLab", "Pulse", "Identity", "Split", "Messenger"]) {
+  const own = SHOW_INDEPENDENT_PROJECTS ? [] : ["Flow", "Ledger"];
+  for (const name of [...own, "AlgoLab", "Pulse", "Identity", "Split", "Messenger"]) {
     expect(html, name).not.toContain(`Noirly ${name}`);
   }
   await expect(page.locator("#building")).toHaveCount(0);
@@ -113,6 +115,9 @@ test("email is the primary button until the resume file exists", async ({ page }
   const resume = page.getByRole("link", { name: "Download resume" });
   if (existsSync("public/resume.pdf")) {
     await expect(resume).toHaveAttribute("href", "/resume.pdf");
+    const file = await page.request.get("/resume.pdf");
+    expect(file.status()).toBe(200);
+    expect(file.headers()["content-type"]).toContain("application/pdf");
     await expect(hero.locator(".btn--primary")).toHaveText("Download resume");
   } else {
     await expect(resume).toHaveCount(0);

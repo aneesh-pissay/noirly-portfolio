@@ -5,7 +5,7 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { THEME_BOOT, THEME_CSS } from "@/lib/themes";
 import { getPortfolioContent } from "@/lib/content/server";
-import { SHOW_BUILDING, SHOW_PROJECTS } from "@/lib/site";
+import { SHOW_BUILDING, SHOW_INDEPENDENT_PROJECTS, SHOW_PROJECTS } from "@/lib/site";
 import "./globals.css";
 
 const epilogue = localFont({
@@ -92,7 +92,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         />
       </head>
       <body>
-        <SiteHeader name={profile.name} projects={menu} showBuilding={SHOW_BUILDING} />
+        <SiteHeader name={profile.name} projects={menu} showBuilding={SHOW_BUILDING} showProjects={SHOW_INDEPENDENT_PROJECTS} />
         <main id="top">{children}</main>
         <SiteFooter profile={profile} />
       </body>
