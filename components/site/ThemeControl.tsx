@@ -11,27 +11,12 @@ const MODES: { id: Mode; label: string }[] = [
 
 const dark = () => window.matchMedia("(prefers-color-scheme: dark)");
 
-/** The kit's effects read their colours once, when they mount: after a switch each one is given the
- *  new palette (effects-objects.md, Palette). */
-async function repaintEffects() {
-  const els = document.querySelectorAll<HTMLElement & { __fx?: { setPalette: (p: unknown) => void } }>("[data-fx]");
-  if (!els.length) return;
-  try {
-    const fx = await import(/* webpackIgnore: true */ /* turbopackIgnore: true */ "/assets/effects/fx.js" as string);
-    els.forEach((el) => el.__fx?.setPalette(fx.readPalette(el)));
-  } catch {
-    /* an effect that cannot repaint keeps its old colours until the next load */
-  }
-}
-
 function apply(mode: Mode, accent: string) {
   const d = document.documentElement;
   const resolved = mode === "system" ? (dark().matches ? "dark" : "light") : mode;
   d.dataset.mode = resolved;
-  d.dataset.tone = resolved;
   if (accent === DEFAULT_ACCENT) delete d.dataset.accent;
   else d.dataset.accent = accent;
-  requestAnimationFrame(() => void repaintEffects());
 }
 
 function read(): { mode: Mode; accent: string } {
@@ -117,7 +102,7 @@ export function ThemeControl() {
       <button
         ref={button}
         type="button"
-        className="theme__button"
+        className="icon-button"
         aria-label="Theme and colour"
         aria-expanded={open}
         aria-controls={panelId}

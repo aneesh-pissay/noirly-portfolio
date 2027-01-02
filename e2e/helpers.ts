@@ -7,11 +7,13 @@ export function isMobile(page: Page): boolean {
   return (page.viewportSize()?.width ?? 1440) < 1024;
 }
 
-/** Opens the home page and waits until the kit's scripts (nav, effects) have loaded. */
+/** Opens the home page and waits until React has hydrated the header, so its buttons answer. */
 export async function gotoHome(page: Page, hash = "") {
-  const kit = page.waitForResponse((r) => r.url().endsWith("/assets/system.js"));
   await page.goto(`/${hash}`);
-  await kit;
+  await page.waitForFunction(() => {
+    const button = document.querySelector(".nav__toggle");
+    return button !== null && Object.keys(button).some((key) => key.startsWith("__reactProps"));
+  });
 }
 
 /** Opens the small-screen menu, trying again if its script has not started yet. */

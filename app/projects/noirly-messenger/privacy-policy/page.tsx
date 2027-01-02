@@ -1,4 +1,3 @@
-import { KitScripts } from "@/components/site/KitScripts";
 export default function NoirlyMessengerPrivacyPolicy() {
   return (
     <article className="page">
@@ -99,7 +98,6 @@ export default function NoirlyMessengerPrivacyPolicy() {
           </div>
         </div>
       </div>
-      <KitScripts />
     </article>
   );
 }

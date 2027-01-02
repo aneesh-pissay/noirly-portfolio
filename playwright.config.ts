@@ -22,7 +22,6 @@ export default defineConfig({
     baseURL: externalBaseURL ?? `http://localhost:${PORT}`,
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
-    // The hero's shader is drawn on the CPU in a headless browser; at rest it leaves room to run in parallel.
     contextOptions: { reducedMotion: "reduce" },
   },
   projects: [

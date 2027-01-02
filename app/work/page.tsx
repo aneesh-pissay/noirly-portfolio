@@ -1,4 +1,3 @@
-import { KitScripts } from "@/components/site/KitScripts";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { allProjects } from "@/data/projects";
@@ -21,25 +20,28 @@ export default function WorkPage() {
       <div className="wrap">
         <h1 id="work-h">Products I&apos;ve built and shipped</h1>
         <p className="page__lead">{description}</p>
-        <div className="work-grid">
+        <ul className="work-list">
           {allProjects.map((project) => (
-            <a key={project.slug} className="card card--row" href={`/work/${project.slug}`}>
-              {project.logo ? (
-                <img className="work-logo" src={project.logo} alt="" width={56} height={56} />
-              ) : null}
-              <h2 className="t-card">{project.title}</h2>
-              <p className="muted">{project.type}</p>
-              <p>{project.description}</p>
-              <ul className="meta">
-                {project.stack.map((s) => (
-                  <li key={s} className="chip">{s}</li>
-                ))}
-              </ul>
-            </a>
+            <li key={project.slug}>
+              <a className="grid" href={`/work/${project.slug}`}>
+                <div className="col-head">
+                  {project.logo ? <img className="logo" src={project.logo} alt="" width={56} height={56} /> : null}
+                  <div>
+                    <h2>{project.title}</h2>
+                    <p className="muted">{project.type}</p>
+                  </div>
+                </div>
+                <div className="col-body">
+                  <p>{project.description}</p>
+                  <ul className="meta">
+                    {project.stack.map((s) => <li key={s} className="chip">{s}</li>)}
+                  </ul>
+                </div>
+              </a>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
-      <KitScripts />
     </article>
   );
 }
