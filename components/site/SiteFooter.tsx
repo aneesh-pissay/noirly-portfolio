@@ -1,5 +1,5 @@
 import type { Profile } from "@/data/profile";
-import { SHOW_PROJECTS } from "@/lib/site";
+import { SHOW_BUILDING, SHOW_PROJECTS } from "@/lib/site";
 
 /** The closing call on a full field of the accent, then the directory. */
 export function SiteFooter({ profile }: { profile: Profile }) {
@@ -45,13 +45,12 @@ export function SiteFooter({ profile }: { profile: Profile }) {
           <ul className="col-body">
             {SHOW_PROJECTS ? <li><a href="/work">All projects</a></li> : null}
             <li><a href="/#experience">Experience</a></li>
-            <li><a href="/#building">Currently building</a></li>
+            {SHOW_BUILDING ? <li><a href="/#building">Currently building</a></li> : null}
             <li><a href="/#stack">Stack</a></li>
-            <li><a href="/projects/noirly-messenger/privacy-policy">Noirly Messenger privacy policy</a></li>
           </ul>
         </div>
         <div className="legal">
-          <span>&copy; 2026 {profile.name}</span>
+          <span>&copy; 2027 {profile.name}</span>
           <span>Product names and logos are trademarks of their owners</span>
         </div>
       </div>

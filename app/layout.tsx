@@ -5,7 +5,7 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { THEME_BOOT, THEME_CSS } from "@/lib/themes";
 import { getPortfolioContent } from "@/lib/content/server";
-import { SHOW_PROJECTS } from "@/lib/site";
+import { SHOW_BUILDING, SHOW_PROJECTS } from "@/lib/site";
 import "./globals.css";
 
 const epilogue = localFont({
@@ -29,7 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const { profile } = await getPortfolioContent();
   const title = `${profile.name} — ${profile.role} | Noirly Portfolio`;
   const description =
-    "Full Stack & AI Engineer with 5+ years building web and mobile applications with React, Next.js, React Native, TypeScript, Node.js, MongoDB, and AWS.";
+    "Full Stack Engineer with 5+ years building web and mobile applications with React, Next.js, React Native, TypeScript, Node.js, MongoDB, and AWS.";
 
   return {
     metadataBase: new URL("https://www.aneesh-pissay.in"),
@@ -92,7 +92,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         />
       </head>
       <body>
-        <SiteHeader name={profile.name} projects={menu} />
+        <SiteHeader name={profile.name} projects={menu} showBuilding={SHOW_BUILDING} />
         <main id="top">{children}</main>
         <SiteFooter profile={profile} />
       </body>

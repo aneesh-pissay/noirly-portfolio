@@ -7,7 +7,7 @@ export const contentType = "image/png";
 
 export default async function Image() {
   return renderOgCard({
-    eyebrow: "5+ years in production",
+    eyebrow: "5+ years building web and mobile apps",
     title: profile.title,
     description: profile.description,
   });

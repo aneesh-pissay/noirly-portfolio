@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { expect, test } from "@playwright/test";
-import { SHOW_PROJECTS } from "../lib/site";
+import { SHOW_BUILDING, SHOW_PROJECTS } from "../lib/site";
 import { SECTIONS, gotoHome } from "./helpers";
 
 test("home renders every section in order, without page errors", async ({ page }) => {
@@ -14,11 +14,11 @@ test("home renders every section in order, without page errors", async ({ page }
   expect(errors).toEqual([]);
 });
 
-test("the hero introduces a full stack and AI engineer in the first person", async ({ page }) => {
+test("the hero introduces a full stack engineer in the first person", async ({ page }) => {
   await gotoHome(page);
   const hero = page.locator(".hero");
   await expect(hero.getByRole("heading", { level: 1 })).toHaveText("I build web and mobile products end to end");
-  await expect(hero.getByText("Full Stack & AI Engineer · 5+ years")).toBeVisible();
+  await expect(hero.getByText("Full Stack Engineer · 5+ years · Bangalore")).toBeVisible();
   await expect(hero.getByText("I'm Aneesh, a full stack developer.")).toBeVisible();
   await expect(hero.getByRole("link", { name: "Email me" })).toHaveAttribute("href", /^mailto:/);
 });
@@ -43,7 +43,37 @@ test("the experience shows three blocks, and nothing is left to fill in", async 
   await expect(page.locator("body")).not.toContainText(/TODO/);
 });
 
+test("the experience links to the company, VitalMinds and its store pages", async ({ page }) => {
+  await gotoHome(page);
+  await expect(page.locator("#experience").getByRole("link", { name: "Cloudsight Nexus" })).toHaveAttribute(
+    "href",
+    "https://cloudsightnexus.com/",
+  );
+  await expect(page.locator("#experience").getByRole("link", { name: "VitalMinds" })).toHaveAttribute(
+    "href",
+    "https://vitalminds.cloudsightnexus.com/",
+  );
+  await expect(page.locator("#experience").getByRole("link", { name: "Android app on Google Play" })).toHaveAttribute(
+    "href",
+    "https://play.google.com/store/apps/details?id=com.vitalmind",
+  );
+  await expect(page.locator("#experience").getByRole("link", { name: "iOS app on the App Store" })).toHaveAttribute(
+    "href",
+    "https://apps.apple.com/us/app/vitalminds/id6759819496",
+  );
+});
+
+test("no product is named or linked while products are hidden", async ({ page }) => {
+  test.skip(SHOW_BUILDING || SHOW_PROJECTS, "only while lib/site.ts hides every product");
+  const html = await (await page.goto("/"))!.text();
+  for (const name of ["Flow", "AlgoLab", "Ledger", "Pulse", "Identity", "Split", "Messenger"]) {
+    expect(html, name).not.toContain(`Noirly ${name}`);
+  }
+  await expect(page.locator("#building")).toHaveCount(0);
+});
+
 test("currently building shows two labelled items and no links", async ({ page }) => {
+  test.skip(!SHOW_BUILDING, "only while lib/site.ts shows the section");
   await gotoHome(page);
   const section = page.locator("#building");
   await expect(section.locator("article")).toHaveCount(2);
@@ -79,13 +109,12 @@ test("the contact form is gone, and so is every link to it", async ({ page, requ
   expect((await request.post("/api/contact", { multipart: { name: "x" } })).status()).toBe(404);
 });
 
-test("the footer keeps the contact links and the privacy policy", async ({ page }) => {
+test("the footer keeps the contact links", async ({ page }) => {
   await gotoHome(page);
   const footer = page.getByRole("contentinfo");
   await expect(footer.getByRole("link", { name: "Email" })).toHaveAttribute("href", /^mailto:/);
   await expect(footer.getByRole("link", { name: "LinkedIn" })).toHaveAttribute("href", /linkedin\.com/);
   await expect(footer.getByRole("link", { name: "GitHub" })).toHaveAttribute("href", /github\.com/);
-  await expect(footer.getByRole("link", { name: /privacy policy/ })).toBeVisible();
 });
 
 for (const path of ["/", "/projects/noirly-messenger/privacy-policy"]) {

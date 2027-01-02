@@ -1,14 +1,16 @@
+import type { ReactNode } from "react";
 import { building } from "@/data/building";
+import type { WorkArea } from "@/data/experience";
 import { learning, stack } from "@/data/stack";
 import { getPortfolioContent } from "@/lib/content/server";
-import { SHOW_PROJECTS } from "@/lib/site";
+import { SHOW_BUILDING, SHOW_PROJECTS } from "@/lib/site";
 
 /*
   The home page, for job applications. One section each, in this order:
   hero        who I am in the first person, the resume and the email
   work        Projects, only while SHOW_PROJECTS is on (lib/site.ts)
   experience  Cloudsight Nexus in three short blocks (data/experience.ts)
-  building    two products in progress, a screenshot each, no links (data/building.ts)
+  building    two products in progress, only while SHOW_BUILDING is on (data/building.ts)
   stack       every tool once, then what I am learning (data/stack.ts)
   contact     the footer (components/site/SiteFooter.tsx)
 */
@@ -16,6 +18,22 @@ import { SHOW_PROJECTS } from "@/lib/site";
 /** Set at build time by next.config.ts: the resume button shows only when public/resume.pdf exists.
  *  Until then "Email me" is the primary button. */
 const HAS_RESUME = process.env.HAS_RESUME === "1";
+
+/** The text of one work area, with the products and stores it names linked. */
+function AreaText({ area }: { area: WorkArea }) {
+  const parts: ReactNode[] = [];
+  let rest = area.text;
+  for (const { label, url, name } of area.links ?? []) {
+    const at = rest.indexOf(label);
+    if (at < 0) continue;
+    parts.push(
+      rest.slice(0, at),
+      <a key={url} className="link" href={url} aria-label={name} target="_blank" rel="noopener noreferrer">{label}</a>,
+    );
+    rest = rest.slice(at + label.length);
+  }
+  return <>{parts}{rest}</>;
+}
 
 export default async function Home() {
   const { profile, experience, projects } = await getPortfolioContent();
@@ -66,14 +84,16 @@ export default async function Home() {
         <div className="wrap">
           <div className="grid">
             <div className="col-head">
-              <h2 id="experience-h">{job.role} at {job.company}</h2>
+              <h2 id="experience-h">
+                {job.role} at <a href={job.url} target="_blank" rel="noopener noreferrer">{job.company}</a>
+              </h2>
               <p className="period">{job.period.replace("–", "to")}</p>
             </div>
             <div className="col-body rows">
               {job.areas.map((a) => (
                 <article key={a.title}>
                   <h3>{a.title}</h3>
-                  <p>{a.text}</p>
+                  <p><AreaText area={a} /></p>
                 </article>
               ))}
             </div>
@@ -81,7 +101,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="section bento" id="building" aria-labelledby="building-h">
+      {SHOW_BUILDING && <section className="section bento" id="building" aria-labelledby="building-h">
         <div className="wrap">
           <h2 id="building-h">Currently building</h2>
           <div className="grid">
@@ -97,7 +117,7 @@ export default async function Home() {
             ))}
           </div>
         </div>
-      </section>
+      </section>}
 
       <section className="section" id="stack" aria-labelledby="stack-h">
         <div className="wrap">

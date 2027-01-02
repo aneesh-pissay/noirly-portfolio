@@ -1,12 +1,13 @@
 import { expect, test } from "@playwright/test";
+import { SHOW_BUILDING } from "../lib/site";
 import { gotoHome, isMobile, openMenu } from "./helpers";
 
 const LINKS = [
   ["Experience", "experience"],
-  ["Building", "building"],
+  ...(SHOW_BUILDING ? [["Building", "building"]] : []),
   ["Stack", "stack"],
   ["Contact", "contact"],
-] as const;
+];
 
 test("desktop nav links land on their sections", async ({ page }) => {
   test.skip(isMobile(page), "small screens use the menu");

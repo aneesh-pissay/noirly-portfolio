@@ -148,6 +148,8 @@ html[data-mode="dark"] .ic { padding: 3px; background: #ffffff; border-radius: 4
 .section--ruled > .wrap { padding-top: 0; }
 .section--ruled .grid { row-gap: 32px; }
 .section--ruled h2 { max-width: 11em; }
+/* while "Currently building" is hidden these two share one ground: one gap between them, not two */
+#experience + #stack > .wrap { padding-top: 0; }
 .period { margin-top: 12px; color: var(--muted); }
 
 .rows > * { padding-block: 24px; border-top: 1px solid var(--line); }

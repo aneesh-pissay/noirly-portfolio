@@ -5,7 +5,15 @@ import { ThemeControl } from "./ThemeControl";
 
 /** The name in columns 1 to 4, the links from column 5 (where every section's content starts), the controls right.
  *  The Work menu shows only when it is given projects (lib/site.ts). */
-export function SiteHeader({ name, projects }: { name: string; projects: { slug: string; title: string }[] }) {
+export function SiteHeader({
+  name,
+  projects,
+  showBuilding,
+}: {
+  name: string;
+  projects: { slug: string; title: string }[];
+  showBuilding: boolean;
+}) {
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
 
@@ -44,7 +52,7 @@ export function SiteHeader({ name, projects }: { name: string; projects: { slug:
               </details>
             ) : null}
             <a className="nav__link" href="/#experience" onClick={close}>Experience</a>
-            <a className="nav__link" href="/#building" onClick={close}>Building</a>
+            {showBuilding ? <a className="nav__link" href="/#building" onClick={close}>Building</a> : null}
             <a className="nav__link" href="/#stack" onClick={close}>Stack</a>
             <a className="nav__link" href="/#contact" onClick={close}>Contact</a>
           </nav>
