@@ -149,13 +149,15 @@ html[data-mode="dark"] .ic { padding: 3px; background: #ffffff; border-radius: 4
 .section--ruled .grid { row-gap: 32px; }
 .section--ruled h2 { max-width: 11em; }
 /* while "Currently building" is hidden these two share one ground: one gap between them, not two */
-#experience + #stack > .wrap { padding-top: 0; }
+#projects + #stack > .wrap { padding-top: 0; }
 .period { margin-top: 12px; color: var(--muted); }
 
 .rows > * { padding-block: 24px; border-top: 1px solid var(--line); }
 .rows > :first-child { padding-top: 0; border-top: 0; }
 .rows > :last-child { padding-bottom: 0; }
 .rows h3 + p { max-width: 62ch; margin-top: 8px; }
+.row-links { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 4px; }
+.row-links a { display: inline-flex; align-items: center; min-height: 44px; }
 .project { display: flex; gap: 16px; text-decoration: none; }
 .project:hover h3 { color: var(--accent); }
 

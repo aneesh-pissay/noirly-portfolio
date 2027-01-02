@@ -48,11 +48,11 @@ export const workExperience: WorkExperience[] = [
       },
       {
         title: "Backend and APIs",
-        text: "I build the Node.js services and REST APIs behind those apps, including authentication and API integrations.",
+        text: "I build the .NET services and REST APIs behind those apps, with PostgreSQL, authentication and API integrations.",
       },
       {
         title: "Cloud and performance",
-        text: "I run the cloud deployments and CI/CD pipelines with Docker and AWS, and improve how the apps perform in production.",
+        text: "I run the Azure deployments and CI/CD pipelines with Docker, and improve how the apps perform in production.",
       },
     ],
   },

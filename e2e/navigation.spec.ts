@@ -4,6 +4,7 @@ import { gotoHome, isMobile, openMenu } from "./helpers";
 
 const LINKS = [
   ["Experience", "experience"],
+  ["Projects", "projects"],
   ...(SHOW_BUILDING ? [["Building", "building"]] : []),
   ["Stack", "stack"],
   ["Contact", "contact"],

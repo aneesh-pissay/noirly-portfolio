@@ -41,7 +41,7 @@ export const profile: Profile = {
   badge: "Full Stack Engineer · 5+ years · Bangalore",
   title: "I build web and mobile products end to end",
   description:
-    "I'm Aneesh, a full stack developer. For 5+ years I've built web and mobile apps with React and React Native, the Node.js APIs behind them and their AWS deployments. I'm now learning to build AI features.",
+    "I'm Aneesh, a full stack developer. For 5+ years I've built web and mobile apps with React, Next.js, React Native and TypeScript. I work with .NET and Azure in production, and with Node.js and MongoDB in my own projects. I'm now learning to build AI features.",
   heroStats: [
     { value: "5+", label: "Years experience" },
     { value: "Full Stack", label: "Web · Mobile · AI" },

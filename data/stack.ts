@@ -9,7 +9,7 @@ export interface ToolGroup {
   tools: Tool[];
 }
 
-/** What I work with. Each tool appears once. React Native's mark is React's. */
+/** What I work with, at work and in my own projects. Each tool appears once. React Native's mark is React's. */
 export const stack: ToolGroup[] = [
   {
     name: "Languages",
@@ -31,6 +31,8 @@ export const stack: ToolGroup[] = [
   {
     name: "Backend",
     tools: [
+      { label: ".NET", icon: "dotnet" },
+      { label: "PostgreSQL", icon: "postgresql" },
       { label: "Node.js", icon: "nodejs" },
       { label: "MongoDB", icon: "mongodb" },
     ],
@@ -38,7 +40,7 @@ export const stack: ToolGroup[] = [
   {
     name: "Cloud and delivery",
     tools: [
-      { label: "AWS", icon: "aws" },
+      { label: "Azure", icon: "azure" },
       { label: "Docker", icon: "docker" },
       { label: "CI/CD", icon: "github-actions" },
     ],

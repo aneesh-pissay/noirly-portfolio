@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { building } from "@/data/building";
 import type { WorkArea } from "@/data/experience";
+import { independentProjects } from "@/data/independent-projects";
 import { learning, stack } from "@/data/stack";
 import { getPortfolioContent } from "@/lib/content/server";
 import { SHOW_BUILDING, SHOW_PROJECTS } from "@/lib/site";
@@ -8,8 +9,9 @@ import { SHOW_BUILDING, SHOW_PROJECTS } from "@/lib/site";
 /*
   The home page, for job applications. One section each, in this order:
   hero        who I am in the first person, the resume and the email
-  work        Projects, only while SHOW_PROJECTS is on (lib/site.ts)
+  work        All projects, only while SHOW_PROJECTS is on (lib/site.ts)
   experience  Cloudsight Nexus in three short blocks (data/experience.ts)
+  projects    two of my own builds, with their links (data/independent-projects.ts)
   building    two products in progress, only while SHOW_BUILDING is on (data/building.ts)
   stack       every tool once, then what I am learning (data/stack.ts)
   contact     the footer (components/site/SiteFooter.tsx)
@@ -61,7 +63,7 @@ export default async function Home() {
         <section className="section section--ruled" id="work" aria-labelledby="work-h">
           <div className="wrap">
             <div className="grid">
-              <h2 className="col-head" id="work-h">Projects</h2>
+              <h2 className="col-head" id="work-h">All projects</h2>
               <ul className="col-body rows">
                 {projects.map((p) => (
                   <li key={p.slug}>
@@ -94,6 +96,26 @@ export default async function Home() {
                 <article key={a.title}>
                   <h3>{a.title}</h3>
                   <p><AreaText area={a} /></p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--ruled" id="projects" aria-labelledby="projects-h">
+        <div className="wrap">
+          <div className="grid">
+            <h2 className="col-head" id="projects-h">Projects</h2>
+            <div className="col-body rows">
+              {independentProjects.map((p) => (
+                <article key={p.name}>
+                  <h3>{p.name}</h3>
+                  <p>{p.text}</p>
+                  <div className="row-links">
+                    <a className="link" href={p.liveUrl} aria-label={`Live site: ${p.name}`} target="_blank" rel="noopener noreferrer">Live site</a>
+                    <a className="link" href={p.repoUrl} aria-label={`GitHub: ${p.name}`} target="_blank" rel="noopener noreferrer">GitHub</a>
+                  </div>
                 </article>
               ))}
             </div>

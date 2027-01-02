@@ -2,7 +2,7 @@ import { expect, type Page } from "@playwright/test";
 import { SHOW_BUILDING } from "../lib/site";
 
 /** The home page's sections, in order. `contact` is the footer. */
-export const SECTIONS = ["experience", ...(SHOW_BUILDING ? ["building"] : []), "stack", "contact"];
+export const SECTIONS = ["experience", "projects", ...(SHOW_BUILDING ? ["building"] : []), "stack", "contact"];
 
 export function isMobile(page: Page): boolean {
   return (page.viewportSize()?.width ?? 1440) < 1024;

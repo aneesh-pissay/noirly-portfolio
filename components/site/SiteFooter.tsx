@@ -45,6 +45,7 @@ export function SiteFooter({ profile }: { profile: Profile }) {
           <ul className="col-body">
             {SHOW_PROJECTS ? <li><a href="/work">All projects</a></li> : null}
             <li><a href="/#experience">Experience</a></li>
+            <li><a href="/#projects">Projects</a></li>
             {SHOW_BUILDING ? <li><a href="/#building">Currently building</a></li> : null}
             <li><a href="/#stack">Stack</a></li>
           </ul>

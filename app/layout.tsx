@@ -29,7 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const { profile } = await getPortfolioContent();
   const title = `${profile.name} — ${profile.role} | Noirly Portfolio`;
   const description =
-    "Full Stack Engineer with 5+ years building web and mobile applications with React, Next.js, React Native, TypeScript, Node.js, MongoDB, and AWS.";
+    "Full Stack Engineer with 5+ years building web and mobile apps with React, Next.js, React Native and TypeScript. Works with .NET and Azure in production, and Node.js and MongoDB in independent projects.";
 
   return {
     metadataBase: new URL("https://www.aneesh-pissay.in"),

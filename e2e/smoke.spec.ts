@@ -63,10 +63,28 @@ test("the experience links to the company, VitalMinds and its store pages", asyn
   );
 });
 
-test("no product is named or linked while products are hidden", async ({ page }) => {
-  test.skip(SHOW_BUILDING || SHOW_PROJECTS, "only while lib/site.ts hides every product");
+test("the projects link to their live site and code", async ({ page }) => {
+  await gotoHome(page);
+  const projects = page.locator("#projects");
+  await expect(projects.locator("article h3")).toHaveText(["Noirly Flow", "Noirly Ledger"]);
+  for (const name of ["flow", "ledger"]) {
+    await expect(projects.locator(`a[href="https://noirly.${name}.aneesh-pissay.in/"]`)).toBeVisible();
+    await expect(projects.locator(`a[href="https://github.com/aneesh-pissay/noirly-${name}"]`)).toBeVisible();
+  }
+});
+
+// For reference checks: the job names the work stack, never the one from my own projects.
+test("the experience names only the stack used at work", async ({ page }) => {
+  await gotoHome(page);
+  const job = page.locator("#experience");
+  for (const tool of [".NET", "PostgreSQL", "Azure", "Docker"]) await expect(job).toContainText(tool);
+  await expect(job).not.toContainText(/Node\.js|MongoDB|AWS/);
+});
+
+test("no other product is named while products are hidden", async ({ page }) => {
+  test.skip(SHOW_BUILDING || SHOW_PROJECTS, "only while lib/site.ts hides the other products");
   const html = await (await page.goto("/"))!.text();
-  for (const name of ["Flow", "AlgoLab", "Ledger", "Pulse", "Identity", "Split", "Messenger"]) {
+  for (const name of ["AlgoLab", "Pulse", "Identity", "Split", "Messenger"]) {
     expect(html, name).not.toContain(`Noirly ${name}`);
   }
   await expect(page.locator("#building")).toHaveCount(0);
@@ -138,7 +156,7 @@ for (const path of ["/", "/projects/noirly-messenger/privacy-policy"]) {
 test("no freelance wording in the page or its metadata", async ({ page }) => {
   const response = await page.goto("/");
   const html = (await response!.text()).toLowerCase();
-  for (const word of ["budget", "mvp", "freelanc", "what you need", "client project"]) {
+  for (const word of ["your budget", "mvp", "freelanc", "what you need", "client project"]) {
     expect(html, word).not.toContain(word);
   }
 });
