@@ -39,13 +39,13 @@ export function SiteFooter({ profile }: { profile: Profile }) {
               {profile.name}
             </a>
             <p className="directory__lede">
-              Selected work across web, mobile, AI systems, and the Noirly product family.
+              Full stack web and mobile development.
             </p>
           </div>
           <ul className="col-body">
             {SHOW_PROJECTS ? <li><a href="/work">All projects</a></li> : null}
-            <li><a href="/#approach">Approach</a></li>
             <li><a href="/#experience">Experience</a></li>
+            <li><a href="/#building">Currently building</a></li>
             <li><a href="/#stack">Stack</a></li>
             <li><a href="/projects/noirly-messenger/privacy-policy">Noirly Messenger privacy policy</a></li>
           </ul>

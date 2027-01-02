@@ -1,31 +1,75 @@
 import { existsSync } from "node:fs";
 import { expect, test } from "@playwright/test";
+import { SHOW_PROJECTS } from "../lib/site";
 import { SECTIONS, gotoHome } from "./helpers";
 
-test("home renders every section without page errors", async ({ page }) => {
+test("home renders every section in order, without page errors", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await gotoHome(page);
-  for (const id of SECTIONS) await expect(page.locator(`#${id}`)).toBeAttached();
+  const ids = await page
+    .locator("main > section[id], footer[id]")
+    .evaluateAll((els) => els.map((el) => el.id));
+  expect(ids).toEqual(SHOW_PROJECTS ? ["work", ...SECTIONS] : [...SECTIONS]);
   expect(errors).toEqual([]);
 });
 
-test("the hero introduces a full stack and AI engineer", async ({ page }) => {
+test("the hero introduces a full stack and AI engineer in the first person", async ({ page }) => {
   await gotoHome(page);
   const hero = page.locator(".hero");
-  await expect(hero.getByRole("heading", { level: 1 })).toHaveText(
-    "Building scalable web, mobile, and AI-powered products",
-  );
+  await expect(hero.getByRole("heading", { level: 1 })).toHaveText("I build web and mobile products end to end");
   await expect(hero.getByText("Full Stack & AI Engineer · 5+ years")).toBeVisible();
-  await expect(hero.getByText("RAG pipelines, agent workflows")).toBeVisible();
-  await expect(hero.getByRole("link", { name: "See the experience" })).toBeVisible();
+  await expect(hero.getByText("I'm Aneesh, a full stack developer.")).toBeVisible();
+  await expect(hero.getByRole("link", { name: "Email me" })).toHaveAttribute("href", /^mailto:/);
 });
 
-test("the resume button shows only when the file exists", async ({ page }) => {
+test("the hero text shows without any script", async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto("/");
+  for (const part of ["h1", ".hero__lead", ".btn-row"]) {
+    await expect(page.locator(`.hero ${part}`)).toHaveCSS("opacity", "1");
+  }
+  await context.close();
+});
+
+test("the experience shows three blocks, and nothing is left to fill in", async ({ page }) => {
   await gotoHome(page);
-  const button = page.getByRole("link", { name: "Download resume" });
-  if (existsSync("public/resume.pdf")) await expect(button).toHaveAttribute("href", "/resume.pdf");
-  else await expect(button).toHaveCount(0);
+  await expect(page.locator("#experience article h3")).toHaveText([
+    "Web and mobile apps",
+    "Backend and APIs",
+    "Cloud and performance",
+  ]);
+  await expect(page.locator("body")).not.toContainText(/TODO/);
+});
+
+test("currently building shows two labelled items and no links", async ({ page }) => {
+  await gotoHome(page);
+  const section = page.locator("#building");
+  await expect(section.locator("article")).toHaveCount(2);
+  await expect(section.locator("article img")).toHaveCount(2);
+  await expect(section.getByText("In progress")).toHaveCount(2);
+  await expect(section.locator("a")).toHaveCount(0);
+});
+
+test("the stack lists each tool once", async ({ page }) => {
+  await gotoHome(page);
+  const tools = await page.locator("#stack li").allInnerTexts();
+  expect(new Set(tools).size).toBe(tools.length);
+  await expect(page.locator("#stack").getByText("Currently learning")).toBeVisible();
+});
+
+test("email is the primary button until the resume file exists", async ({ page }) => {
+  await gotoHome(page);
+  const hero = page.locator(".hero");
+  const resume = page.getByRole("link", { name: "Download resume" });
+  if (existsSync("public/resume.pdf")) {
+    await expect(resume).toHaveAttribute("href", "/resume.pdf");
+    await expect(hero.locator(".btn--primary")).toHaveText("Download resume");
+  } else {
+    await expect(resume).toHaveCount(0);
+    await expect(hero.locator(".btn--primary")).toHaveText("Email me");
+  }
 });
 
 test("the contact form is gone, and so is every link to it", async ({ page, request }) => {
@@ -72,7 +116,6 @@ for (const [from, to] of [
   ["/contact", "/#contact"],
   ["/about", "/#about"],
   ["/skills", "/#stack"],
-  ["/projects", "/work"],
 ] as const) {
   test(`old URL ${from} redirects to ${to}`, async ({ page }) => {
     await page.goto(from);

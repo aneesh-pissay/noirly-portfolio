@@ -43,9 +43,10 @@ export function SiteHeader({ name, projects }: { name: string; projects: { slug:
                 </ul>
               </details>
             ) : null}
-            <a className="nav__link" href="/#approach" onClick={close}>Approach</a>
             <a className="nav__link" href="/#experience" onClick={close}>Experience</a>
+            <a className="nav__link" href="/#building" onClick={close}>Building</a>
             <a className="nav__link" href="/#stack" onClick={close}>Stack</a>
+            <a className="nav__link" href="/#contact" onClick={close}>Contact</a>
           </nav>
           <div className="header__actions">
             <ThemeControl />

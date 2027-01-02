@@ -10,10 +10,16 @@ test.describe("projects are hidden", () => {
     await expect(page.locator('a[href^="/work"]')).toHaveCount(0);
   });
 
-  for (const path of ["/work", "/work/noirly-flow"]) {
-    test(`${path} shows the not-found page`, async ({ page }) => {
-      await page.goto(path);
-      await expect(page.getByText("This page could not be found.")).toBeVisible();
+  for (const path of ["/projects", "/work"]) {
+    test(`${path} redirects home, temporarily`, async ({ request }) => {
+      const response = await request.get(path, { maxRedirects: 0 });
+      expect(response.status()).toBe(307);
+      expect(response.headers().location).toBe("/");
     });
   }
+
+  test("a case study shows the not-found page", async ({ page }) => {
+    await page.goto("/work/noirly-flow");
+    await expect(page.getByText("This page could not be found.")).toBeVisible();
+  });
 });

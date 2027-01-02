@@ -14,13 +14,6 @@ const epilogue = localFont({
   variable: "--font-text",
 });
 
-/** Only the code and file names in the stack sections use it, so it is not worth a preload. */
-const jetbrainsMono = localFont({
-  src: "../public/fonts/jetbrains-mono-latin.woff2",
-  weight: "400 500",
-  variable: "--font-mono",
-  preload: false,
-});
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -36,7 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const { profile } = await getPortfolioContent();
   const title = `${profile.name} — ${profile.role} | Noirly Portfolio`;
   const description =
-    "Full Stack & AI Engineer with 5+ years building scalable web, mobile, and AI-powered applications with React, Next.js, TypeScript, Node.js, MongoDB, AWS, RAG, and MCP.";
+    "Full Stack & AI Engineer with 5+ years building web and mobile applications with React, Next.js, React Native, TypeScript, Node.js, MongoDB, and AWS.";
 
   return {
     metadataBase: new URL("https://www.aneesh-pissay.in"),
@@ -88,7 +81,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
 
   return (
     // THEME_BOOT sets the mode and accent on <html> before React hydrates.
-    <html lang="en" className={`${epilogue.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={epilogue.variable} suppressHydrationWarning>
       <head>
         <style dangerouslySetInnerHTML={{ __html: THEME_CSS }} />
         <script nonce={nonce} dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />

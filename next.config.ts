@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 import { existsSync } from "fs";
 import path from "path";
+import { SHOW_PROJECTS } from "./lib/site";
 
 const polyfillPath = path.join(process.cwd(), "lib/modern-polyfill.js");
 
@@ -23,9 +24,16 @@ const nextConfig: NextConfig = {
   // The old standalone pages were folded into the home page and /work. Keep
   // their URLs working for anyone with a bookmark or an old search result.
   // `/projects` is matched exactly so /projects/noirly-messenger/* still serves.
+  // The project redirects are temporary (307), so no browser or search engine keeps
+  // them once the projects are shown again (lib/site.ts).
   async redirects() {
     return [
-      { source: "/projects", destination: "/work", permanent: true },
+      ...(SHOW_PROJECTS
+        ? [{ source: "/projects", destination: "/work", permanent: false }]
+        : [
+            { source: "/projects", destination: "/", permanent: false },
+            { source: "/work", destination: "/", permanent: false },
+          ]),
       { source: "/about", destination: "/#about", permanent: true },
       { source: "/skills", destination: "/#stack", permanent: true },
       { source: "/contact", destination: "/#contact", permanent: true },
